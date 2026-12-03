@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas Embarcados e ESP32 — Estudo para a prova</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Sistemas Embarcados &amp; ESP32<small>Resumo, questões e flashcards do material da disciplina</small></div>
+  <nav class="tabs">
+    <button data-tab="resumo">📘 Resumo</button>
+    <button data-tab="material">📚 <span class="full">Material completo</span><span class="short">Material</span></button>
+    <button data-tab="questoes">📝 Questões</button>
+    <button data-tab="flashcards">🃏 Flashcards</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- RESUMO -->
+<section id="resumo" class="view">
+<div class="intro">
+<p><b>Resumo de cada assunto</b>, montado só com as sínteses que o próprio material traz: o Mini resumo (Material de Estudo, p. 8), o Mapa de revisão (Guia de Revisão), os quadros "Ideia central" e as pegadinhas (Resumo para a prova). Para o conteúdo inteiro, com imagens e exemplos, use <b>Ver no material completo →</b> em cada assunto.</p>
+</div>
+<div class="sumgrid">
+
+<div class="sumcard"><h3>1. Fundamentos</h3>
+<p class="one">Computação dedicada a uma função específica.</p>
+<ul>
+<li>Sistema embarcado: hardware + software dedicado a função específica dentro de outro equipamento.</li>
+<li>Função específica, interface mínima, baixo consumo, tempo real.</li>
+<li>MCU = CPU + memória + E/S + timers em 1 chip. Microprocessador = só CPU.</li>
+<li>Ciclo: sensor percebe → MCU/firmware pensa → atuador age.</li>
+<li>Firmware: software que controla o hardware. Hardware é o corpo, firmware é o cérebro.</li>
+</ul>
+<p class="warnline">⚠ MCU (chip completo) ≠ microprocessador (só CPU). Sensor percebe, atuador age. O firmware não é hardware.</p>
+<a class="goto" data-goto="s1">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>2. Do problema ao produto: requisitos</h3>
+<p class="one">Um sistema embarcado nasce de um problema. Primeiro definem-se os requisitos; depois, a arquitetura.</p>
+<ul>
+<li>Fluxo: problema → requisitos → arquitetura → HW+FW → protótipo → testes → produto (testes falham = volta).</li>
+<li>Funcional = o que faz. Não funcional = como (consumo, custo, tempo, segurança).</li>
+<li>Projetar um SE não começa escolhendo o microcontrolador.</li>
+<li>O ESP32 não é sempre a melhor escolha: a melhor tecnologia é a que melhor atende aos requisitos.</li>
+</ul>
+<p class="warnline">⚠ "Consumir pouca energia" e "custar pouco" são não funcionais. "Ligar a bomba" é funcional.</p>
+<a class="goto" data-goto="s2">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>3. Custos, protótipo × produto e trade-offs</h3>
+<p class="one">Ganhar em uma característica pode custar em outra.</p>
+<ul>
+<li>Trade-off: melhorar uma coisa piora outra. Mais funções = mais custo e complexidade.</li>
+<li>Protótipo valida a ideia. Produto exige PCB, certificação, DFM e BOM otimizada.</li>
+<li>O custo não é só o microcontrolador: Hardware / Software / Outros. Em escala, R$ 5 × 100.000 = R$ 500.000.</li>
+<li>CAPEX = único, inicial. OPEX = contínuo.</li>
+<li>ROI = (Retorno − Invest.) / Invest. × 100. Payback = tempo. Custo unitário = total / quantidade.</li>
+<li>Time to market: ideia → mercado (quem chega antes leva vantagem).</li>
+</ul>
+<p class="warnline">⚠ Protótipo funcionando ≠ produto pronto. Mais desempenho ≠ melhor escolha.</p>
+<a class="goto" data-goto="s3">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>4. Plataformas: Arduino × ESP32 × Raspberry Pi</h3>
+<p class="one">A plataforma deve ser escolhida de acordo com os requisitos da aplicação, e não pela popularidade da placa.</p>
+<ul>
+<li>Arduino Uno: 8 bits, 16 MHz, sem Wi-Fi/BLE nativos — controle simples e ensino.</li>
+<li>ESP32: 32 bits, até 240 MHz, Wi-Fi e Bluetooth integrados — IoT, automação, monitoramento remoto.</li>
+<li>Raspberry Pi: SBC com Linux — visão computacional, servidor local, IA na borda.</li>
+<li>Arduino × ESP32: o ESP32 já traz Wi-Fi e Bluetooth. O Arduino básico precisa de módulos extras.</li>
+<li>Lâmpada por luminosidade → Arduino; temperatura para dashboard → ESP32; imagens → Raspberry Pi.</li>
+</ul>
+<p class="warnline">⚠ Mais desempenho não significa automaticamente melhor projeto.</p>
+<a class="goto" data-goto="s4">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>5. KPIs, confiabilidade, ROI e Payback</h3>
+<p class="one">KPI: indicador ligado ao objetivo do projeto, mensurável e que apoia uma decisão.</p>
+<ul>
+<li>Latência: soma dos tempos das etapas. Acurácia = perto do valor real; precisão = medições consistentes.</li>
+<li>Energia: E = P × t. Taxa de falhas = falhas / operações × 100.</li>
+<li>Disponibilidade = (tempo total − indisponível) / tempo total × 100.</li>
+<li>ROI = (benefícios − investimento) / investimento × 100 (%). Payback = investimento / benefício líquido (tempo).</li>
+<li>Benefício líquido = benefício − custos operacionais (R$ 1.000 − R$ 400 = R$ 600).</li>
+</ul>
+<p class="warnline">⚠ Precisão ≠ acurácia. Falhar pouco ≠ alta disponibilidade. ROI positivo ≠ análise completa. Payback curto ≠ bom sistema.</p>
+<a class="goto" data-goto="s5">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>6. Grandezas elétricas e componentes</h3>
+<p class="one">U = R·I; P = U·I. Digital = 0/1. Analógico = contínuo (ADC converte).</p>
+<ul>
+<li>Tensão (V), corrente (A), resistência (Ω), potência (W).</li>
+<li>CC não muda de polaridade; CA muda (60 Hz no Brasil).</li>
+<li>Interruptor = sinal digital; dimmer = sinal analógico.</li>
+<li>LED: terminal maior = ânodo (+). Resistor do LED = (alimentação − tensão do LED) / corrente do LED.</li>
+<li>Protoboard dispensa solda; jumpers ligam um ponto a outro.</li>
+</ul>
+<a class="goto" data-goto="s6">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>7. ESP32: pinos</h3>
+<p class="one">A escolha incorreta de um pino pode impedir o boot ou causar falhas.</p>
+<ul>
+<li>ADC2 ✗ com Wi-Fi (use ADC1). ADC de 12 bits; DAC de 8 bits nos GPIO 25 e 26.</li>
+<li>GPIO 34/35/36/39 = só entrada (sem pull-up/down, sem PWM).</li>
+<li>GPIO 6–11 = Flash (evitar).</li>
+<li>Strapping: 0, 2, 5, 12, 15 — o nível no boot interfere na inicialização.</li>
+<li>Touch: entradas capacitivas, lidas com touchRead(número do GPIO).</li>
+</ul>
+<a class="goto" data-goto="s7">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>8. Interrupções</h3>
+<p class="one">Resposta rápida a um evento.</p>
+<ul>
+<li>Interrupção: reage a evento, ISR curta, modos RISING/FALLING/CHANGE/LOW/HIGH. delay() bloqueia.</li>
+<li>attachInterrupt(PINO, FUNÇÃO, MODO); no ESP32 a ISR leva IRAM_ATTR.</li>
+<li>Fontes: interrupções externas (pinos) e timers.</li>
+</ul>
+<p class="warnline">⚠ Interrupção não significa executar tudo dentro da ISR: ela serve para reagir rapidamente ao evento e deixar o processamento principal organizado.</p>
+<a class="goto" data-goto="s8">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>9. Timers</h3>
+<p class="one">Tempo preciso sem bloquear o programa.</p>
+<ul>
+<li>Timer: 80 MHz / 80 = 1 MHz → 1 tick = 1 µs.</li>
+<li>2 ou 4 timers de hardware conforme o modelo; 64 bits, prescaler de 16 bits; recarga automática.</li>
+<li>timerBegin → timerAttachInterrupt → timerAlarmWrite → timerAlarmEnable.</li>
+</ul>
+<a class="goto" data-goto="s9">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>10. Dual core</h3>
+<p class="one">Distribuição de tarefas entre dois núcleos.</p>
+<ul>
+<li>Dual core: divide tarefas, mas exige planejamento.</li>
+<li>Ex.: um núcleo gerencia o Wi-Fi enquanto o outro lê sensores.</li>
+</ul>
+<p class="warnline">⚠ Dois núcleos não deixam tudo mais rápido automaticamente.</p>
+<a class="goto" data-goto="s10">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>11. Sleep modes</h3>
+<p class="one">Light Sleep: RAM preservada e retorno rápido. Deep Sleep: consumo mínimo e despertar semelhante a reinício.</p>
+<ul>
+<li>Sleep: Active &gt; Modem &gt; Light (~0,8 mA, RAM ativa, retorno rápido) &gt; Deep (µA, parece reboot) &gt; Hibernation (~2,5 µA).</li>
+<li>Active 80–260 mA; Modem Sleep 3–20 mA; Deep Sleep 10–150 µA.</li>
+<li>Hibernation: não é possível armazenar dados.</li>
+</ul>
+<p class="warnline">⚠ Cuidado com mA × µA.</p>
+<a class="goto" data-goto="s11">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>12. Função touch</h3>
+<p class="one">Botões de toque capacitivos nativos do ESP32.</p>
+<ul>
+<li>10 pinos touch (T0 = GPIO 4 … T9 = GPIO 32).</li>
+<li>touchRead(15) lê o T3; touchRead(3) dá erro — o argumento é o GPIO, não o número do touch.</li>
+</ul>
+<a class="goto" data-goto="s12">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>13. Protocolos: UART, I2C, SPI</h3>
+<p class="one">UART: TX/RX, assíncrona e mesmo baud rate. I2C: SDA/SCL e vários endereços. SPI: alta velocidade, quatro sinais e seleção CS.</p>
+<ul>
+<li>UART: TX/RX, assíncrona, mesmo baud rate.</li>
+<li>I2C: SDA/SCL, endereços (100 kbps standard, 400 kbps fast).</li>
+<li>SPI: MOSI/MISO/SCK/CS, rápido; não suporta endereçamento.</li>
+</ul>
+<p class="warnline">⚠ UART não tem clock. I2C identifica por endereço; SPI seleciona por CS.</p>
+<a class="goto" data-goto="s13">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>14. IoT e arquitetura</h3>
+<p class="one">Objetos conectados coletando e trocando dados.</p>
+<ul>
+<li>IoT: Sensor → ESP32 → HTTP → PHP → MySQL (guarda) → Grafana (mostra).</li>
+<li>XAMPP = Apache + MySQL + PHP; phpMyAdmin cria o banco e a tabela; db.php conecta, dados.php insere.</li>
+<li>WebServer: o ESP32 hospeda a página; rotas comandam LEDs/relés; handleClient() processa.</li>
+<li>Blynk: app com pinos virtuais (V0, V1…), widgets e notificações.</li>
+</ul>
+<a class="goto" data-goto="s14">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>15. Sensores, módulos e relé</h3>
+<p class="one">Relé: sinal pequeno comandando carga maior.</p>
+<ul>
+<li>DHT11: temperatura e umidade. BMP180: temperatura e pressão (I2C). RFID MFRC522: SPI.</li>
+<li>Chuva e umidade do solo: saída analógica (A0) e digital (D0, limite no potenciômetro).</li>
+<li>Relé: sinal pequeno (IN) comanda carga maior (NO/NC). Rede elétrica nunca no GPIO.</li>
+<li>Verifique tensão e corrente nominais do módulo; rede elétrica exige profissional capacitado.</li>
+</ul>
+<a class="goto" data-goto="s15">Ver no material completo →</a></div>
+
+<div class="sumcard"><h3>16. Como responder na prova</h3>
+<p class="one">Modelo de resposta discursiva.</p>
+<ol>
+<li>Declare os requisitos e KPIs.</li>
+<li>Compare alternativas e trade-offs.</li>
+<li>Escolha a plataforma e justifique.</li>
+<li>Considere custo total, escala, energia, confiabilidade e prazo.</li>
+<li>Explique como validar técnica e financeiramente.</li>
+</ol>
+<a class="goto" data-goto="s16">Ver fórmulas e pegadinhas no material completo →</a></div>
+
+</div>
+</section>
+
+<!-- MATERIAL COMPLETO -->
+<section id="material" class="view">
+<button class="tocbtn" id="tocBtn">☰ Tópicos</button>
+<div class="rlayout">
+<aside class="toc" id="toc"><button class="closetoc" id="tocClose">✕ Fechar</button><h3>Tópicos</h3><nav id="tocList"></nav></aside>
+<div>
+
+<div class="intro">
+<p><b>Como usar:</b> este material completo junta as 5 aulas (slides), os 3 resumos (Resumo para a prova, Guia de Revisão e Material de Estudo), o Banco de perguntas, a Apostila Guia ESP32, o E-book de IoT da Eletrônica Ômega e o Guia de Programação ESP32. Toque numa imagem para ampliar.</p>
+<p><b>Prioridade alta</b> (Guia de Revisão): sistemas embarcados, interrupções, timers, modos de energia, UART/I2C/SPI, IoT e relés. <b>Média:</b> requisitos, trade-offs, pinagem e arquitetura dos projetos. <b>Complementar:</b> códigos completos, configuração de ferramentas e detalhes de montagem.</p>
+<p><b>Roteiro de 60 minutos</b> (Resumo para a prova): 1) leia os quadros de destaque; 2) refaça os exemplos sem olhar; 3) compare as plataformas; 4) termine pelas perguntas-relâmpago.</p>
+</div>
+
+<!-- 1 -->
+<article class="sec" id="s1">
+<h2>1. Fundamentos dos sistemas embarcados</h2>
+<p class="src">Aula 1 · Guia de Revisão §1 · Material de Estudo §1</p>
+
+<h3>O que é</h3>
+<p>Um <b>sistema embarcado</b> é um sistema computacional (hardware + software) <b>dedicado</b>, criado para executar <b>uma ou mais funções específicas dentro de um equipamento maior</b>. Diferente de um computador convencional, normalmente tem recursos limitados, interface simples, baixo consumo e precisa de respostas previsíveis.</p>
+<div class="box key"><b class="t">Analogia da aula</b>Imagine um restaurante. <b>Computador comum:</b> um chef capaz de cozinhar qualquer prato. <b>Sistema embarcado:</b> uma máquina de café que só faz café, mas faz isso com extrema eficiência. A especialização é justamente sua maior vantagem.</div>
+<ul>
+<li><b>Função específica:</b> não é computador de propósito geral.</li>
+<li><b>Interface mínima:</b> botões, LEDs, pequenos displays, em vez de teclado e monitor completos.</li>
+<li><b>Baixo consumo:</b> importante em dispositivos a bateria.</li>
+<li><b>Tempo real:</b> responde dentro de um prazo definido, com respostas previsíveis.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Computador convencional</th><th>Sistema embarcado</th></tr>
+<tr><td>Executa muitos tipos de programas (múltiplos programas)</td><td>Executa função específica</td></tr>
+<tr><td>Teclado e mouse</td><td>Interface mínima</td></tr>
+<tr><td>Sistema operacional completo</td><td>Firmware dedicado (pode usar sistema de tempo real)</td></tr>
+<tr><td>Alta flexibilidade</td><td>Otimizado para custo, consumo e desempenho; baixo consumo; tempo real</td></tr>
+<tr><td>Ex.: notebook</td><td>Ex.: micro-ondas, drone, central automotiva</td></tr>
+</table></div>
+<p>Pergunta levantada na aula: <i>"Um videogame é embarcado ou computador?"</i></p>
+
+<h3>Estamos cercados por eles — áreas de aplicação</h3>
+<div class="tbl"><table>
+<tr><th>Área</th><th>Exemplos (Aula 1)</th></tr>
+<tr><td>Automotivo</td><td>ABS, Airbag, ECU, piloto automático</td></tr>
+<tr><td>Saúde</td><td>Marcapasso, bomba de infusão, monitor cardíaco</td></tr>
+<tr><td>Residencial</td><td>Fechadura, ar-condicionado, iluminação inteligente</td></tr>
+<tr><td>Indústria</td><td>CLPs, robôs, sensores, esteiras automatizadas</td></tr>
+</table></div>
+<p>Aula 3 lista as principais áreas: <b>automotiva, industrial, médica, residencial, robótica, aeroespacial, eletrônicos de consumo e IoT</b> (pergunta: <i>qual dessas áreas exige maior confiabilidade? Por quê?</i>).</p>
+<div class="box key"><b class="t">Conexão com Engenharia</b>Um carro moderno possui entre <b>70 e 150 módulos eletrônicos</b>, cada um responsável por uma função específica.</div>
+
+<h3>Anatomia de um SE</h3>
+<div class="tbl"><table>
+<tr><th>Componente</th><th>Função</th><th>Exemplo</th></tr>
+<tr><td>Sensor</td><td>Percebe o mundo físico e converte a grandeza em sinal elétrico (temperatura, luz, pressão, umidade)</td><td>LDR mede luminosidade; DHT11 mede temperatura</td></tr>
+<tr><td>Microcontrolador</td><td>"O cérebro do sistema": processa dados e toma decisões</td><td>"Se luz &lt; 300 lux → ligar iluminação"</td></tr>
+<tr><td>Memória</td><td>Guarda o firmware e os dados</td><td>—</td></tr>
+<tr><td>Atuador</td><td>Modifica o ambiente conforme a decisão (motores, LEDs, relés)</td><td>Motor, buzzer, lâmpada, relé</td></tr>
+</table></div>
+<figure class="half"><img loading="lazy" src="img/aula1_13.jpg" alt="Slide Anatomia de um SE"><figcaption>Aula 1 — Anatomia de um SE</figcaption></figure>
+
+<h3>Ciclo Perceber → Pensar → Agir</h3>
+<div class="flow"><span>1. Sensor coleta dados</span><i>→</i><span>2. Microcontrolador processa</span><i>→</i><span>3. Firmware aplica uma regra</span><i>→</i><span>4. Atuador responde</span></div>
+<div class="tbl"><table>
+<tr><th>Etapa</th><th>Exemplo cotidiano: ar-condicionado</th></tr>
+<tr><td>Entrada</td><td>Sensor mede 31 °C</td></tr>
+<tr><td>Processamento</td><td>ESP32 lê o valor</td></tr>
+<tr><td>Decisão</td><td>Temperatura &gt; 24 °C</td></tr>
+<tr><td>Saída</td><td>Compressor liga</td></tr>
+</table></div>
+<p><b>Exemplo (irrigação):</b> o sensor mede a umidade do solo (perceber). O ESP32 compara com o limite programado (pensar). Se o solo estiver seco, liga a bomba pelo relé (agir); ao atingir o nível desejado, desliga.</p>
+<div class="box warn"><b class="t">Diferença entre os resumos</b>O Resumo 1 lista 4 itens e repete "Pensar" (2 e 3); o Resumo 2 usa 3 fases. O ciclo tem <b>3 fases</b>: Perceber → Pensar → Agir. Os dois "Pensar" são a mesma fase: o MCU processa e o firmware aplica a regra.</div>
+
+<h3>Microcontrolador × microprocessador</h3>
+<ul>
+<li><b>Microcontrolador (MCU):</b> CPU + memória + interfaces de E/S + temporizadores, <b>tudo em um único chip</b>.</li>
+<li><b>Microprocessador:</b> só a CPU. Precisa de chips externos (memória, E/S).</li>
+</ul>
+<figure class="half"><img loading="lazy" src="img/aula1_16.jpg" alt="O cérebro: microcontrolador"><figcaption>Aula 1 — "O cérebro: microcontrolador"</figcaption></figure>
+<p><b>Por que escolhemos o Arduino?</b> Baixo custo · comunidade · fácil de começar · grande ecossistema · aprendizado prático.</p>
+
+<h3>Firmware</h3>
+<p>Firmware é o software gravado de forma permanente ou semipermanente na memória do dispositivo, responsável por controlar <b>todo o hardware</b>. Sem ele, o circuito não sabe interpretar sensores nem comandar atuadores ("praticamente não sabe o que fazer").</p>
+<p><b>Exemplos:</b> BIOS do computador, firmware do roteador, impressora, drone, robô aspirador. <b>Analogia:</b> hardware é o corpo, firmware é o cérebro.</p>
+<div class="box trap"><b class="t">Atenção</b>MCU (chip completo) ≠ microprocessador (só CPU). Sensor percebe, atuador age. O firmware não é hardware. O Resumo 1 chama o MCU de "cérebro" na tabela e o firmware de "cérebro" na analogia — não é contradição: o MCU é o hardware que executa; o firmware é o programa que diz o que fazer. Leia o enunciado com atenção.</div>
+
+<h3>Sobre a disciplina (Aula 1)</h3>
+<p><b>Objetivo:</b> capacitar o estudante a compreender, projetar e desenvolver Sistemas Embarcados, integrando arquitetura de hardware, eletrônica digital e programação de firmware, com ênfase no ESP32 e em IoT. <b>Plano de ensino:</b> fundamentos e aplicações dos SE; arquitetura de hardware; lógica digital e introdução ao VHDL; desenvolvimento de aplicações com ESP32.</p>
+<p><b>Avaliação:</b> A1 e A2 = atividades em sala/ao longo do período + prova escrita; A3 = prova escrita com todo o conteúdo do período. Atividades fora do prazo não são aceitas; pode haver atividades avaliativas sem aviso prévio; revisão de notas uma semana após A1 e A2.</p>
+</article>
+
+<!-- 2 -->
+<article class="sec" id="s2">
+<h2>2. Do problema ao produto: requisitos</h2>
+<p class="src">Aula 2 · Guia de Revisão §2 · Material de Estudo §3 · Resumo para a prova, Bloco 1</p>
+<div class="box key"><b class="t">Ideia central</b>Um sistema embarcado nasce de um <b>problema</b>. Primeiro definem-se os <b>requisitos</b>; depois, a <b>arquitetura</b>. Hardware e firmware precisam trabalhar juntos sob restrições de custo, consumo, desempenho, tempo e confiabilidade. <b>Projetar um SE não começa escolhendo o microcontrolador.</b></div>
+<p>Antes de escolher a placa, responda: <b>qual problema queremos resolver?</b> Ex.: Sensor → Microcontrolador → Processamento → Alerta.</p>
+
+<h3>Fluxo de projeto</h3>
+<div class="flow"><span>Problema</span><i>→</i><span>Requisitos</span><i>→</i><span>Arquitetura</span><i>→</i><span>Hardware + Firmware</span><i>→</i><span>Protótipo</span><i>→</i><span>Testes</span><i>→</i><span>Produto</span></div>
+<ul>
+<li>O projeto começa pelo problema e pelos requisitos, não pela escolha do microcontrolador.</li>
+<li>Se os testes falharem, o projeto <b>volta para etapas anteriores</b> (arquitetura, hardware/firmware). <b>Não é linear.</b></li>
+<li>Exemplos de testes: consumo de corrente, comunicação.</li>
+</ul>
+<figure><img loading="lazy" src="img/aula2_05.jpg" alt="Fluxo de projeto de sistema embarcado"><figcaption>Aula 2 — Fluxo de projeto: do problema ao produto (1. Problema, 2. Requisitos, 3. Arquitetura, 4. Hardware + Firmware, 5. Protótipo, 6. Testes, 7. Produto)</figcaption></figure>
+<figure><img loading="lazy" src="img/aula2_17.jpg" alt="Transformar ideia em produto"><figcaption>Aula 2 — Problema → Requisitos → Restrições → Arquitetura → Hardware + Firmware → Testes → Produto</figcaption></figure>
+
+<h3>Requisitos</h3>
+<p><b>Requisito</b> é uma necessidade ou condição que o sistema precisa atender. Exemplo (irrigação automática): medir umidade do solo; ligar a bomba automaticamente; desligar quando atingir determinado nível; funcionar com bateria; consumir pouca energia; permitir operação manual.</p>
+<div class="tbl"><table>
+<tr><th>Tipo</th><th>Responde a</th><th>Exemplos</th></tr>
+<tr><td><b>Funcional</b></td><td>O que o sistema faz</td><td>"Detectar presença"; "Medir umidade e ligar a bomba"</td></tr>
+<tr><td><b>Não funcional</b></td><td>Como se comporta (qualidade e restrições): consumo, custo, velocidade, segurança, confiabilidade, tamanho, conectividade</td><td>"Detectar em até 100 ms"; "Consumir pouca energia"; "funcionar por um ano com bateria"</td></tr>
+</table></div>
+<p>Exemplos de não funcionais (Aula 2): baixo consumo; alta confiabilidade; baixo custo; tamanho reduzido; resposta rápida; segurança; resistência à temperatura; autonomia de bateria.</p>
+<div class="box key"><b class="t">Exemplo da aula</b>Não basta: "O sensor deve detectar presença." Podemos precisar: "O sistema deve detectar presença <b>em até 100 ms</b>." Um requisito bem escrito geralmente une os dois: função + restrição.</div>
+<div class="box trap"><b class="t">Atenção</b>"Consumir pouca energia" e "custar pouco" são <b>não funcionais</b>. "Ligar a bomba" é <b>funcional</b>.</div>
+
+<h3>Uma decisão aparentemente simples</h3>
+<p>Desenvolver um <b>sensor de temperatura alimentado por bateria durante 1 ano</b>. Qual microcontrolador?</p>
+<div class="grid2">
+<div class="box key"><b class="t">ESP32</b>Wi-Fi · Bluetooth · alto poder de processamento · maior consumo</div>
+<div class="box key"><b class="t">Microcontrolador simples</b>menor processamento · menos recursos · menor consumo</div>
+</div>
+<p><b>O ESP32 é sempre a melhor escolha? Não.</b> A melhor tecnologia é aquela que melhor atende aos requisitos.</p>
+<figure class="half"><img loading="lazy" src="img/aula2_10.jpg" alt="Espaço de projeto"><figcaption>Aula 2 — Espaço de projeto: o desenvolvedor precisa fazer escolhas (custo, consumo, desempenho)</figcaption></figure>
+</article>
+
+<!-- 3 -->
+<article class="sec" id="s3">
+<h2>3. Custos, escala, protótipo × produto e trade-offs</h2>
+<p class="src">Aulas 2 e 3 · Resumo para a prova, Bloco 1 · Material de Estudo §3–5</p>
+
+<h3>A aplicação determina os requisitos</h3>
+<p>Se duas empresas precisam resolver o mesmo problema, <b>não necessariamente</b> usarão o mesmo hardware: requisitos, volume de produção, equipe, riscos e prioridades podem mudar.</p>
+<div class="tbl"><table>
+<tr><th>Aplicação</th><th>Principal preocupação</th></tr>
+<tr><td>Smartwatch</td><td>Consumo e tamanho</td></tr><tr><td>Drone</td><td>Tempo de resposta</td></tr>
+<tr><td>Robô</td><td>Processamento e sensores</td></tr><tr><td>Automóvel</td><td>Segurança e confiabilidade</td></tr>
+<tr><td>IoT</td><td>Conectividade e consumo</td></tr><tr><td>Equipamento médico</td><td>Segurança e precisão</td></tr>
+<tr><td>Eletrodoméstico</td><td>Custo e simplicidade</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Aplicação</th><th>Requisitos principais</th></tr>
+<tr><td>Lâmpada</td><td>Baixa complexidade, baixo risco e baixo custo; pouco processamento</td></tr>
+<tr><td>Drone</td><td>Alta velocidade/alto processamento, sensores em tempo real, controle de motores, comunicação, alta confiabilidade</td></tr>
+<tr><td>Sistema automotivo</td><td>Segurança, tempo real, alta confiabilidade, resistência a temperatura e vibração, longa vida útil</td></tr>
+</table></div>
+<figure><img loading="lazy" src="img/aula3_07.jpg" alt="Sistemas embarcados não são todos iguais"><figcaption>Aula 3 — "A aplicação determina os requisitos do sistema."</figcaption></figure>
+
+<h3>Quanto custa um SE? (o custo não é só o microcontrolador)</h3>
+<div class="tbl"><table>
+<tr><th>Hardware</th><th>Software</th><th>Outros / Produto</th></tr>
+<tr><td>Microcontrolador (MCU/CPU), memória, sensores, atuadores, PCB, fonte, conectores</td><td>Desenvolvimento, testes, manutenção, atualizações, documentação</td><td>Gabinete, certificação, produção/fabricação, logística, suporte</td></tr>
+</table></div>
+<div class="box warn"><b class="t">Diferença entre os resumos</b>Na Unidade 2, "Suporte" está em Outros custos; na Unidade 3 aparece junto de Desenvolvimento, Testes, Manutenção e Atualizações. Use a divisão da Unidade 2: <b>Hardware / Software / Outros</b>.</div>
+<figure class="half"><img loading="lazy" src="img/aula3_10.jpg" alt="Custo de um sistema embarcado"><figcaption>Aula 3 — Custo: Hardware, Software e Produto</figcaption></figure>
+
+<h3>Escala muda a decisão</h3>
+<p>Para <b>1 unidade</b>, podemos usar componentes de R$ 200. Para <b>100.000 unidades</b>, talvez R$ 200 por unidade seja inviável. Pequenas diferenças por unidade podem representar milhões em produção em escala:</p>
+<p class="formula">R$ 10 × 100.000 unidades = R$ 1.000.000 de economia</p>
+<p>O componente mais barato nem sempre gera o produto mais barato: retrabalho, falhas, certificação, manutenção e atraso também custam.</p>
+<ul>
+<li><b>BOM (Bill of Materials):</b> lista (e custo) dos componentes do produto.</li>
+<li><b>DFM (Design for Manufacturing):</b> projetar para facilitar e baratear a fabricação em escala.</li>
+<li><b>Economia de escala:</b> pequena redução por unidade gera grande economia em produção alta. Ex.: R$ 5 × 100.000 = R$ 500.000.</li>
+</ul>
+
+<h3>Protótipo ≠ produto</h3>
+<div class="tbl"><table>
+<tr><th>Critério</th><th>Protótipo</th><th>Produto final</th></tr>
+<tr><td>Estado</td><td>Em desenvolvimento</td><td>Finalizado, pronto para venda</td></tr>
+<tr><td>Montagem</td><td>Componentes soltos (Arduino, protoboard, jumpers, módulos, sensores comerciais)</td><td>PCB integrada, com case próprio</td></tr>
+<tr><td>Foco</td><td>Validar se a ideia funciona; iterações rápidas; aprender e validar</td><td>Qualidade, segurança, conformidade; fabricável, repetível, compacto, confiável, certificado e sustentável</td></tr>
+<tr><td>Cuidados</td><td>—</td><td>Certificação (CE, ANATEL), proteção elétrica, vedação/umidade, testes de segurança, otimização de consumo, BOM, DFM</td></tr>
+<tr><td>Custos</td><td>Baixo custo de componentes, alto tempo de engenharia</td><td>Alto investimento (ferramental, certificações), baixo custo unitário</td></tr>
+</table></div>
+<div class="box key"><b class="t">"Funcionar no laboratório não significa estar pronto para o mercado."</b>Exemplo (Aula 3): uma <b>estação meteorológica</b> no protótipo usa ESP32, protoboard, jumpers, sensor comercial e display — custo R$ 250. Para fabricar <b>10.000 unidades</b> surgem perguntas: podemos reduzir componentes? Desenvolver uma PCB? Substituir sensores? Reduzir o tamanho? Reduzir o consumo?</div>
+<p><b>Perguntas ao sair do protótipo:</b> podemos reduzir componentes, tamanho e consumo? Vale criar uma PCB própria ou trocar sensores/componentes? Como testar, fabricar, certificar, atualizar e manter milhares de unidades? Quais falhas são aceitáveis e como o produto reage a elas?</p>
+<div class="grid2">
+<figure><img loading="lazy" src="img/aula2_15.jpg" alt="Protótipo x Produto final"><figcaption>Aula 2 — Protótipo ≠ Produto</figcaption></figure>
+<figure><img loading="lazy" src="img/aula2_16.jpg" alt="Transformar ideia em produto"><figcaption>Aula 2 — Ideia "lixeira inteligente": que sensor? qual MCU? como transmitir? quanto pode custar? quanto tempo a bateria deve durar?</figcaption></figure>
+</div>
+
+<h3>Trade-off</h3>
+<p><b>Trade-off</b> é quando melhorar uma característica pode prejudicar outra. <b>Não existe solução perfeita.</b> Projetar é encontrar o equilíbrio adequado.</p>
+<ul>
+<li><b>Mais processamento</b> → maior desempenho, mas pode significar ↑ consumo, ↑ custo, ↑ complexidade.</li>
+<li><b>Menor custo</b> → pode significar ↓ memória, ↓ processamento, ↓ recursos.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Decisão</th><th>Possível ganho</th><th>Possível custo</th></tr>
+<tr><td>Mais processamento</td><td>Desempenho e recursos</td><td>Consumo, preço e complexidade</td></tr>
+<tr><td>Menor custo</td><td>Preço e margem</td><td>Menos memória, processamento ou recursos</td></tr>
+<tr><td>Mais funcionalidades</td><td>Valor percebido</td><td>Mais firmware, testes e pontos de falha</td></tr>
+<tr><td>Baixo consumo</td><td>Maior autonomia</td><td>Menor desempenho ou maior esforço de otimização</td></tr>
+<tr><td>Lançar mais rápido</td><td>Vantagem de mercado</td><td>Menos tempo para otimização e testes</td></tr>
+</table></div>
+<div class="grid2">
+<div class="tbl"><table><tr><th>Aula 2</th><th>Sistema A</th><th>Sistema B</th></tr>
+<tr><td>Custo</td><td>R$ 30</td><td>R$ 100</td></tr><tr><td>Consumo</td><td>Baixo</td><td>Alto</td></tr><tr><td>Processamento</td><td>Baixo</td><td>Alto</td></tr><tr><td>Conectividade</td><td>Não</td><td>WiFi / Bluetooth</td></tr><tr><td>Complexidade</td><td>Baixa</td><td>Alta</td></tr></table></div>
+<div class="tbl"><table><tr><th>Aula 3</th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>Custo</td><td>R$ 20</td><td>R$ 50</td><td>R$ 120</td></tr><tr><td>Processamento</td><td>★</td><td>★★</td><td>★★★★★</td></tr><tr><td>Consumo</td><td>Baixo</td><td>Médio</td><td>Alto</td></tr><tr><td>Conectividade</td><td>Não</td><td>WiFi</td><td>WiFi + BLE</td></tr><tr><td>Complexidade</td><td>Baixa</td><td>Média</td><td>Alta</td></tr></table></div>
+</div>
+<p>Qual escolher? <b>A resposta depende dos requisitos do projeto.</b> "Engenharia é fazer escolhas."</p>
+<div class="box trap"><b class="t">Regra de prova</b>Não existe "a melhor placa" em abstrato. Existe a opção que atende aos requisitos com o melhor equilíbrio entre custo, desempenho, energia, conectividade, risco, prazo e confiabilidade.</div>
+
+<h3>E o consumo de energia?</h3>
+<p>Imagine um dispositivo a bateria: <b>Projeto A</b> (consumo elevado: 1 W) e <b>Projeto B</b> (consumo reduzido: 0,1 W). O segundo pode permanecer funcionando por muito mais tempo. Onde isso importa: sensores IoT, wearables, rastreadores, dispositivos médicos, drones e sistemas remotos.</p>
+<p class="note" style="font-size:.9rem;color:var(--muted)">Informação complementar do Material de Estudo: com a mesma bateria, um consumo 10× menor implica, em princípio, cerca de 10× mais autonomia.</p>
+<figure class="half"><img loading="lazy" src="img/aula3_14.jpg" alt="E o consumo de energia"><figcaption>Aula 3 — E o consumo de energia?</figcaption></figure>
+
+<h3>Time to market</h3>
+<p>Tempo entre a concepção/início do desenvolvimento e a chegada do produto ao mercado (Ideia → Desenvolvimento → Mercado). Exemplo: a <b>empresa B lança em 8 meses</b> e a <b>A em 18</b>; mesmo com produtos semelhantes, B pode conquistar o mercado antes. Pergunta-chave: vale a pena gastar mais para desenvolver mais rapidamente? É uma decisão de engenharia <b>e</b> de negócio. "Tempo também é requisito" — "em tecnologia, tempo também é dinheiro".</p>
+<div class="grid2">
+<figure><img loading="lazy" src="img/aula2_12.jpg" alt="O que é time to market"><figcaption>Aula 2 — Time-to-Market</figcaption></figure>
+<figure><img loading="lazy" src="img/aula3_15.jpg" alt="Tempo também é requisito"><figcaption>Aula 3 — Tempo também é requisito</figcaption></figure>
+</div>
+
+<h3>Complexidade e confiabilidade</h3>
+<p>Quanto mais funcionalidades: ↑ hardware, ↑ firmware, ↑ testes, ↑ integrações, ↑ possibilidade de falhas, ↑ tempo de desenvolvimento → maior complexidade.</p>
+<div class="flow"><span>Simples:</span> <span>Sensor</span><i>→</i><span>MCU</span><i>→</i><span>LED</span></div>
+<div class="flow"><span>IoT completo:</span> <span>Sensores</span><i>→</i><span>MCU</span><i>→</i><span>Wi-Fi</span><i>→</i><span>Servidor</span><i>→</i><span>Banco</span><i>→</i><span>Dashboard</span><i>→</i><span>App</span></div>
+<p><b>Adicionar funcionalidade sempre melhora o produto? Não necessariamente.</b> Uma funcionalidade que ninguém precisa pode apenas aumentar custo e complexidade. Em sistemas críticos, quanto mais componentes, mais pontos precisam ser <b>testados, monitorados, protegidos, atualizados e mantidos</b>. Cada dependência aumenta os modos de falha; por isso <b>redundância, proteção, diagnóstico, atualização e manutenção</b> devem ser planejados.</p>
+<div class="grid2">
+<figure><img loading="lazy" src="img/aula3_16.jpg" alt="Complexidade"><figcaption>Aula 3 — Complexidade</figcaption></figure>
+<figure><img loading="lazy" src="img/aula3_17.jpg" alt="Complexidade x Confiabilidade"><figcaption>Aula 3 — Complexidade × Confiabilidade</figcaption></figure>
+</div>
+
+<h3>ROI e viabilidade: CAPEX × OPEX</h3>
+<p>Uma empresa não desenvolve um produto apenas porque consegue: precisa perguntar se o projeto <b>vale a pena financeiramente</b>.</p>
+<div class="tbl"><table>
+<tr><th>CAPEX — investimento inicial (gasto único para criar o produto)</th><th>OPEX — custos operacionais (gasto contínuo para operar e manter)</th></tr>
+<tr><td>Projeto de hardware e PCB · Desenvolvimento de firmware e de software · Prototipagem · Equipamentos e ferramentas · Testes e certificações</td><td>Componentes e fabricação · Energia · Conectividade · Servidores/cloud · Manutenção e suporte · Atualizações de firmware</td></tr>
+</table></div>
+<p class="formula">ROI = (Retorno − Investimento) / Investimento × 100</p>
+<p>Exemplos: investimento R$ 100.000 e retorno R$ 150.000 → ROI 50% (Aula 2). R$ 200.000 → R$ 300.000: (300.000 − 200.000) / 200.000 × 100 = 50% (Aula 3). R$ 10.000 → R$ 15.000 = 50% (Guia). Os exemplos diferentes usam a mesma fórmula.</p>
+<p><b>Payback:</b> tempo para recuperar o investimento inicial. <b>Custo unitário</b> = custo total / quantidade produzida.</p>
+<div class="box key"><b class="t">Pergunta para a turma (Aula 3)</b>Se conseguirmos reduzir o custo de fabricação em R$ 5 por unidade e produzirmos 100.000 unidades, qual será o impacto financeiro? <b>Resposta: R$ 500.000 de redução de custo.</b></div>
+<div class="box trap"><b class="t">Atenção</b>ROI mede retorno. Payback mede tempo. Custo unitário mede custo por peça. Não os confunda.</div>
+<figure><img loading="lazy" src="img/aula3_18.jpg" alt="ROI e viabilidade do projeto"><figcaption>Aula 3 — CAPEX, OPEX e indicadores básicos</figcaption></figure>
+
+<h3>Estudo de caso: fechadura inteligente</h3>
+<p>Requisitos: abrir por aplicativo; Bluetooth; bateria; sensor de porta; motor; alerta de tentativa de acesso; baixo custo.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Arduino</th><th>ESP32</th></tr>
+<tr><td>Desenvolvimento</td><td>Fácil</td><td>Fácil, bom processamento</td></tr>
+<tr><td>Custo</td><td>Baixo</td><td>Baixo</td></tr>
+<tr><td>Conectividade</td><td>Exige módulos extras</td><td>Wi-Fi e Bluetooth integrados</td></tr>
+<tr><td>Ecossistema</td><td>Menor</td><td>Grande</td></tr>
+</table></div>
+<p><b>A decisão não termina no hardware.</b> Mesmo escolhendo o ESP32, ainda faltam decisões de:</p>
+<ul>
+<li><b>Hardware:</b> qual sensor, motor, bateria, regulador.</li>
+<li><b>Firmware:</b> como controlar a fechadura, detectar falhas, economizar energia.</li>
+<li><b>Comunicação:</b> Bluetooth, Wi-Fi ou ambos.</li>
+<li><b>Produto:</b> tamanho, custo, autonomia, nível de segurança.</li>
+</ul>
+<div class="grid2">
+<figure><img loading="lazy" src="img/aula3_19.jpg" alt="Um exemplo de decisão real"><figcaption>Aula 3 — Fechadura inteligente</figcaption></figure>
+<figure><img loading="lazy" src="img/aula3_20.jpg" alt="A decisão não termina no hardware"><figcaption>Aula 3 — "Mesmo escolhendo o ESP32, ainda precisamos decidir"</figcaption></figure>
+</div>
+</article>
+
+<!-- 4 -->
+<article class="sec" id="s4">
+<h2>4. Plataformas embarcadas: Arduino × ESP32 × Raspberry Pi</h2>
+<p class="src">Aula 4 · Resumo para a prova, Bloco 2</p>
+<div class="box key"><b class="t">Plataforma embarcada</b>Conjunto de recursos de hardware e software utilizado para desenvolver sistemas destinados a executar funções específicas. Geralmente envolve: processador ou microcontrolador; memória; entradas e saídas; interfaces de comunicação; sensores e atuadores; firmware ou software de controle.</div>
+
+<h3>Diagrama de blocos</h3>
+<div class="tbl"><table>
+<tr><th>Entrada</th><th>Processamento</th><th>Saída</th><th>Apoio</th></tr>
+<tr><td>Sensores e botões</td><td>CPU/MCU + memória RAM/ROM</td><td>Display, motor, LED, relé</td><td>Fonte (power supply) e interfaces UART, I²C, SPI, Wi-Fi</td></tr>
+</table></div>
+<figure class="half"><img loading="lazy" src="img/aula4_07.jpg" alt="Diagrama de bloco"><figcaption>Aula 4 — Diagrama de bloco</figcaption></figure>
+
+<h3>Microcontrolador × microprocessador (Aula 4)</h3>
+<div class="tbl"><table>
+<tr><th>Critério</th><th>Microcontrolador (MCU)</th><th>Microprocessador / SBC</th></tr>
+<tr><td>Integração</td><td>CPU, memória e periféricos integrados</td><td>Processador mais dependente de RAM, armazenamento e periféricos externos</td></tr>
+<tr><td>Software</td><td>Firmware, bare metal ou RTOS</td><td>Sistema operacional completo, como Linux</td></tr>
+<tr><td>Perfil</td><td>Tarefa específica, resposta previsível, baixo consumo</td><td>Aplicações complexas, multitarefa e interface rica</td></tr>
+<tr><td>Exemplos</td><td>ATmega328P, ESP32</td><td>Raspberry Pi</td></tr>
+</table></div>
+<div class="box warn"><b class="t">Atenção à analogia</b>Microcontrolador: "um profissional especializado em executar tarefas específicas". Microprocessador: "um computador capaz de executar diversos programas e aplicações". A analogia é simplificada: o que realmente diferencia as arquiteturas é a <b>integração de recursos, a forma de operação e o ambiente de software</b>.</div>
+<figure class="half"><img loading="lazy" src="img/aula4_08.jpg" alt="ATmega e Raspberry Pi"><figcaption>Aula 4 — Microcontrolador (ATmega328P) × microprocessador (Raspberry Pi)</figcaption></figure>
+
+<h3>Comparativo</h3>
+<div class="tbl"><table>
+<tr><th>Critério</th><th>Arduino Uno</th><th>ESP32</th><th>Raspberry Pi</th></tr>
+<tr><td>Categoria</td><td>Placa com MCU ATmega328P</td><td>Família de MCUs/placas (Espressif)</td><td>SBC — computador de placa única</td></tr>
+<tr><td>Arquitetura típica</td><td>8 bits, 16 MHz</td><td>32 bits, até 240 MHz (modelo clássico), Xtensa dual-core</td><td>Processador de aplicação, normalmente 64 bits (até 2,4 GHz, ARM Cortex-A76 no Pi 5)</td></tr>
+<tr><td>Software</td><td>Firmware simples; Arduino IDE</td><td>Firmware/RTOS; Arduino IDE, ESP-IDF etc.</td><td>Linux e aplicações completas</td></tr>
+<tr><td>Conectividade</td><td>Sem Wi-Fi/BLE nativos</td><td>Wi-Fi e Bluetooth integrados</td><td>Wi-Fi/Ethernet/Bluetooth, conforme modelo</td></tr>
+<tr><td>Consumo/custo</td><td>Baixo e simples</td><td>Moderado; excelente relação recursos/custo</td><td>Maior consumo, custo e complexidade</td></tr>
+<tr><td>Melhor uso</td><td>Controle simples e ensino</td><td>IoT, automação, monitoramento remoto</td><td>Visão computacional, servidor local, interface e IA na borda</td></tr>
+</table></div>
+<ul>
+<li><b>Arduino Uno / ATmega328P:</b> 32 KB Flash; 2 KB SRAM; 1 KB EEPROM; 14 pinos digitais (6 PWM: 3, 5, 6, 9, 10, 11); 6 entradas analógicas (A0–A5); UART/I²C/SPI; power jack DC 7–12 V. Aplicações: automação simples, controle de motores, leitura de sensores, sistemas de alarme, controle de iluminação, projetos didáticos.</li>
+<li><b>ESP32 clássico:</b> processador de 32 bits; clock até 240 MHz; Wi-Fi integrado; Bluetooth conforme o modelo; GPIOs configuráveis; conversores ADC; UART, I²C, SPI; PWM e temporizadores. Aplicações: IoT, automação residencial, monitoramento remoto, sistemas conectados, controle de dispositivos pela internet, aquisição e transmissão de dados.</li>
+<li><b>Raspberry Pi:</b> SBC que, diferentemente dos microcontroladores tradicionais, executa sistema operacional completo como o Linux. RAM e armazenamento externo (cartão microSD/eMMC/SSD); USB/HDMI/GPIO; rede; I2C, SPI, UART. Aplicações: visão computacional, processamento de imagens, servidores locais, robótica, IA na borda (edge AI), monitoramento avançado. Não possui ADC nativo.</li>
+</ul>
+<div class="grid2">
+<figure><img loading="lazy" src="img/aula4_11.jpg" alt="Arduino ATmega328P"><figcaption>Aula 4 — Arduino ATmega328P: características e aplicações</figcaption></figure>
+<figure><img loading="lazy" src="img/aula4_13.jpg" alt="ESP32 clássico"><figcaption>Aula 4 — ESP32 clássico: características e aplicações</figcaption></figure>
+<figure><img loading="lazy" src="img/aula4_15.jpg" alt="Raspberry Pi características"><figcaption>Aula 4 — Raspberry Pi: características e aplicações</figcaption></figure>
+<figure><img loading="lazy" src="img/aula4_16.jpg" alt="Comparativo"><figcaption>Aula 4 — Comparativo Arduino R3 × ESP32 × Raspberry Pi 5</figcaption></figure>
+</div>
+<figure><img loading="lazy" src="img/aula4_12.jpg" alt="ESP32 Dev Kit V1 pinout"><figcaption>Aula 4 — ESP32 DEV KIT V1: pinout</figcaption></figure>
+
+<h3>Como escolher a plataforma? — a escolha depende dos requisitos</h3>
+<div class="tbl"><table>
+<tr><th>Situação</th><th>Escolha</th><th>Por quê</th></tr>
+<tr><td>1 — Acender uma lâmpada ao detectar pouca luminosidade</td><td>Arduino Uno é suficiente</td><td>Processamento simples e não exige conectividade</td></tr>
+<tr><td>2 — Monitorar temperatura e enviar dados para um dashboard</td><td>ESP32 é uma boa escolha</td><td>O Wi-Fi integrado facilita a comunicação com serviços na nuvem</td></tr>
+<tr><td>3 — Capturar imagens e usar visão computacional</td><td>Raspberry Pi pode ser adequado</td><td>Capacidade computacional e suporte a sistemas operacionais</td></tr>
+</table></div>
+<figure><img loading="lazy" src="img/aula4_05.jpg" alt="Como escolher a plataforma eletrônica ideal"><figcaption>Aula 4 — "A plataforma deve ser escolhida de acordo com os requisitos da aplicação, e não simplesmente pela popularidade da placa."</figcaption></figure>
+<div class="box trap"><b class="t">Pegadinha comum</b>Mais desempenho não significa automaticamente melhor projeto. Se a tarefa é simples e alimentada por bateria, um SBC pode aumentar custo, consumo, tempo de inicialização e manutenção sem trazer benefício real.</div>
+<h3>Interfaces que podem aparecer</h3>
+<ul>
+<li><b>UART:</b> comunicação serial assíncrona, geralmente ponto a ponto.</li>
+<li><b>I²C:</b> barramento de dois fios, com endereçamento de vários dispositivos.</li>
+<li><b>SPI:</b> serial síncrona, rápida, normalmente com linhas dedicadas de seleção.</li>
+<li><b>Wi-Fi/Bluetooth:</b> conectividade sem fio; facilitam IoT, mas elevam consumo e complexidade.</li>
+</ul>
+</article>
+
+<!-- 5 -->
+<article class="sec" id="s5">
+<h2>5. KPIs, confiabilidade, ROI e Payback</h2>
+<p class="src">Aula 5 · Resumo para a prova, Bloco 3</p>
+<div class="box key"><b class="t">KPI — Key Performance Indicator</b>Indicador-chave de desempenho: indicadores selecionados por sua importância para avaliar se um objetivo está sendo alcançado. Deve estar <b>ligado ao objetivo do projeto, ser mensurável e apoiar uma decisão</b>. Nem toda métrica é necessariamente um KPI. "Não adianta medir dezenas de informações se elas não ajudam a compreender se o projeto está atingindo seus objetivos."</div>
+<p><b>Indicadores de desempenho</b> são métricas para medir, acompanhar e avaliar resultados; em SE permitem verificar se o equipamento está funcionando como esperado. Exemplos: quantas vezes o sensor realizou uma leitura? quanto tempo o sistema demora para responder? qual o consumo de energia? quantas falhas ocorreram? quanto dinheiro foi economizado? <b>Analogia:</b> o painel do automóvel (velocímetro, combustível, temperatura).</p>
+<p><b>Exemplo — irrigação inteligente</b> (objetivo: reduzir o desperdício de água): quantidade de leituras do sensor = métrica operacional; volume de água consumido = indicador de desempenho; <b>percentual de redução do consumo de água = KPI</b> diretamente relacionado ao objetivo. Antes 1.000 L, depois 700 L: (1000 − 700) / 1000 × 100 = <b>30% de redução</b>.</p>
+<div class="grid2">
+<figure><img loading="lazy" src="img/aula5_03.jpg" alt="Indicadores de desempenho"><figcaption>Aula 5 — Indicadores de desempenho em SE</figcaption></figure>
+<figure><img loading="lazy" src="img/aula5_04.jpg" alt="O que são KPIs"><figcaption>Aula 5 — KPI: exemplo da irrigação</figcaption></figure>
+</div>
+<h3>Categorias de indicadores</h3>
+<div class="tbl"><table>
+<tr><th>Categoria</th><th>O que avalia?</th><th>Exemplo</th></tr>
+<tr><td>Técnicos</td><td>Funcionamento do hardware e software</td><td>Latência</td></tr>
+<tr><td>Operacionais</td><td>Eficiência da operação</td><td>Produtividade</td></tr>
+<tr><td>Confiabilidade</td><td>Capacidade de operar sem falhas</td><td>Taxa de falhas</td></tr>
+<tr><td>Energia</td><td>Consumo energético</td><td>kWh/mês</td></tr>
+<tr><td>Financeiros</td><td>Resultado econômico</td><td>ROI e Payback</td></tr>
+</table></div>
+<p><b>Importante:</b> um sistema pode ter excelente desempenho técnico e não ser financeiramente viável; uma solução barata pode apresentar falhas frequentes e gerar prejuízos operacionais.</p>
+
+<h3>Indicadores técnicos</h3>
+<p><b>Latência (tempo de resposta):</b> tempo total entre evento e resposta. Ex.: detecção de obstáculos — sensor identifica (10 ms) + ESP32 processa (5 ms) + envia comando (15 ms) + motor interrompe (10 ms) = <b>40 ms</b>.</p>
+<p><b>Acurácia:</b> proximidade entre o valor medido e o valor real. <b>Precisão:</b> proximidade entre medições repetidas (consistência). Aplicações: climatização, monitoramento ambiental, agricultura inteligente, controle industrial.</p>
+<div class="tbl"><table>
+<tr><th>Sensor (real = 25 °C)</th><th>Leituras</th><th>Interpretação</th></tr>
+<tr><td>A</td><td>25,1 / 25,0 / 24,9 °C</td><td>Preciso e acurado</td></tr>
+<tr><td>B</td><td>28,0 / 28,1 / 27,9 °C</td><td>Preciso, mas pouco acurado</td></tr>
+<tr><td>C</td><td>23,0 / 27,0 / 25,0 °C</td><td>Pouco preciso</td></tr>
+</table></div>
+<p><b>Consumo de energia:</b> energia usada durante um período; importante em baterias, IoT e equipamentos contínuos.</p>
+<p class="formula">E = P × t → 0,5 W × 24 h = 12 Wh por dia</p>
+<p>Aplicações: sensores remotos, estações meteorológicas, dispositivos a bateria, monitoramento agrícola, IoT. Quanto maior o consumo, maior o custo de operação e a necessidade de recarga/troca de bateria (como um carro precisa de combustível).</p>
+
+<h3>Indicadores de confiabilidade</h3>
+<p class="formula">Taxa de falhas = (número de falhas / total de operações) × 100</p>
+<p>Ex.: 50 falhas em 10.000 operações = <b>0,5%</b> (a cada 100 operações, em média, 0,5 falha). Aplicações: robôs autônomos, controle de acesso, automação industrial, equipamentos médicos, segurança.</p>
+<p class="formula">Disponibilidade = [(tempo total − tempo indisponível) / tempo total] × 100</p>
+<p>Ex.: deveria funcionar 100 h e ficou indisponível 5 h → <b>95%</b>.</p>
+<div class="box trap"><b class="t">Não confunda</b>Taxa de falhas e disponibilidade medem aspectos diferentes. Um sistema pode falhar poucas vezes, mas ficar muito tempo parado quando falha.</div>
+
+<h3>Indicadores operacionais</h3>
+<p><b>Produtividade:</b> trabalho realizado por intervalo de tempo. Inspeção manual 100 produtos/h → automatizada (sensores e visão computacional) 160 produtos/h:</p>
+<p class="formula">Aumento = [(160 − 100) / 100] × 100 = 60%</p>
+<p>Outros: quantidade de ciclos executados, tempo médio de operação, produtos inspecionados, redução de intervenções humanas, tempo de máquina parada.</p>
+
+<h3>Escolhendo os indicadores certos</h3>
+<div class="tbl"><table>
+<tr><th>Projeto</th><th>Indicadores importantes</th></tr>
+<tr><td>Irrigação inteligente</td><td>Consumo de água, umidade, economia</td></tr>
+<tr><td>Robô autônomo</td><td>Tempo de resposta (latência), autonomia, falhas</td></tr>
+<tr><td>Monitoramento de temperatura</td><td>Precisão, acurácia, latência, disponibilidade</td></tr>
+<tr><td>Iluminação automatizada</td><td>Consumo de energia, economia</td></tr>
+<tr><td>Controle de acesso</td><td>Tempo de resposta, disponibilidade</td></tr>
+<tr><td>Estação meteorológica IoT</td><td>Frequência de coleta, perda de dados, consumo</td></tr>
+</table></div>
+
+<h3>ROI — Return on Investment</h3>
+<p>Indicador financeiro para avaliar se o retorno compensa o investimento ("quanto a empresa ganhou ou economizou em relação ao dinheiro investido?"). Em SE: automação industrial, iluminação inteligente, monitoramento remoto, robôs de limpeza, irrigação, controle automatizado de equipamentos.</p>
+<p class="formula">ROI = Retorno líquido / Investimento inicial × 100</p><br>
+<p class="formula">ROI = [(Benefícios financeiros − Investimento) / Investimento] × 100</p>
+<p>Ex.: investiu R$ 10.000, obteve R$ 13.000 em benefícios no período → (13.000 − 10.000)/10.000 × 100 = <b>30%</b> (para cada R$ 100 investidos, R$ 30 de retorno líquido). <b>Informe sempre o período:</b> 30% em 6 meses é diferente de 30% em 3 anos.</p>
+<div class="tbl"><table>
+<tr><th>Resultado</th><th>Interpretação</th></tr>
+<tr><td>ROI &gt; 0 (positivo)</td><td>O retorno superou o investimento</td></tr>
+<tr><td>ROI = 0</td><td>Retorno equivalente ao investimento (recuperou exatamente o valor investido)</td></tr>
+<tr><td>ROI &lt; 0 (negativo)</td><td>O investimento não foi recuperado no período (ex.: −20% = resultado negativo equivalente a 20% do investimento)</td></tr>
+</table></div>
+<div class="box warn"><b class="t">Atenção</b>ROI positivo não significa necessariamente que o projeto já recuperou todo o investimento em dinheiro disponível. É preciso compreender o período, o fluxo de caixa e os critérios usados no cálculo.</div>
+
+<h3>Payback</h3>
+<p>Período necessário para recuperar o investimento inicial. Diferente do ROI (percentual), o Payback é <b>tempo</b>.</p>
+<p class="formula">Payback = Investimento inicial / Benefício líquido (mensal/periódico)</p>
+<p>Ex.: investimento R$ 12.000; economia mensal R$ 2.000; custo operacional mensal R$ 500 → benefício líquido R$ 1.500 → 12.000 / 1.500 = <b>8 meses</b>.</p>
+<div class="tbl"><table>
+<tr><th>Indicador</th><th>O que responde?</th><th>Unidade</th></tr>
+<tr><td>ROI</td><td>Qual foi o retorno sobre o investimento?</td><td>Percentual (%)</td></tr>
+<tr><td>Payback</td><td>Quanto tempo leva para recuperar o investimento?</td><td>Tempo</td></tr>
+</table></div>
+<p>Exemplo comparativo (Aula 5): investimento R$ 20.000 e R$ 2.500/mês → Payback 8 meses; benefício líquido em 12 meses R$ 30.000; ROI em 12 meses = (30.000 − 20.000) × 100 / 20.000 = 50%. <b>O Payback mostra quando o investimento é recuperado; o ROI mostra o retorno percentual no período.</b> Eles se complementam e não substituem indicadores técnicos.</p>
+<figure class="half"><img loading="lazy" src="img/aula5_17.jpg" alt="ROI x Payback"><figcaption>Aula 5 — ROI × Payback</figcaption></figure>
+
+<h3>Estudo de caso: iluminação inteligente</h3>
+<p>Substituir o acionamento manual da iluminação por ESP32 + sensores de luminosidade (LDR) + relés + luminárias + dashboard. Objetivo: reduzir consumo de energia e custos operacionais.</p>
+<div class="tbl"><table>
+<tr><th>Passo</th><th>Cálculo</th><th>Resultado</th></tr>
+<tr><td>Dados</td><td>Investimento R$ 8.000; economia mensal R$ 1.000; custo operacional R$ 200</td><td>—</td></tr>
+<tr><td>1. Benefício líquido mensal</td><td>1.000 − 200</td><td>R$ 800</td></tr>
+<tr><td>2. Payback</td><td>8.000 / 800</td><td>10 meses</td></tr>
+<tr><td>3. ROI em 12 meses</td><td>[(800 × 12) − 8.000] / 8.000 × 100</td><td>20%</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Avaliação técnica após 3 meses</th><th>Resultado</th><th>Leitura</th></tr>
+<tr><td>Redução do consumo de energia</td><td>30%</td><td>Eficiência operacional</td></tr>
+<tr><td>Disponibilidade</td><td>98%</td><td>Sistema operacional na maior parte do tempo</td></tr>
+<tr><td>Taxa de falhas</td><td>1%</td><td>Acompanhar a confiabilidade</td></tr>
+<tr><td>Tempo médio de resposta</td><td>100 ms</td><td>Velocidade da automação</td></tr>
+<tr><td>Economia mensal</td><td>R$ 1.000</td><td>—</td></tr>
+</table></div>
+<p><b>Conclusão:</b> a análise financeira deve ser acompanhada de indicadores técnicos e operacionais.</p>
+
+<h3>Dashboard</h3>
+<p>Permite visualizar informações do SE em tempo real ou em períodos definidos — funciona como o "painel de instrumentos" da empresa. Pode mostrar: consumo energético, temperatura, estado dos sensores, quantidade de acionamentos, disponibilidade, alertas de falhas, economia financeira estimada. Ferramentas: <b>ThingSpeak, Arduino IoT Cloud, Node-RED e Grafana</b>.</p>
+<figure class="half"><img loading="lazy" src="img/aula5_21.jpg" alt="Dashboard"><figcaption>Aula 5 — Dashboard</figcaption></figure>
+
+<h3>Indicadores ao longo do ciclo de vida</h3>
+<div class="tbl"><table>
+<tr><th>Fase</th><th>O que avaliar</th></tr>
+<tr><td>Planejamento</td><td>Objetivos, custos, metas e indicadores</td></tr>
+<tr><td>Desenvolvimento</td><td>Consumo, processamento, precisão e desempenho</td></tr>
+<tr><td>Implementação</td><td>Funcionamento, integração e resultados iniciais</td></tr>
+<tr><td>Operação</td><td>Disponibilidade, falhas, produtividade e economia</td></tr>
+<tr><td>Avaliação</td><td>ROI, Payback e alcance dos objetivos</td></tr>
+</table></div>
+<h3>Cuidados ao avaliar o ROI (custo que costuma ser esquecido)</h3>
+<p>Erro comum: considerar só o valor economizado e ignorar os custos para manter o sistema. Considere: investimento em hardware e componentes; desenvolvimento do firmware; instalação e integração; manutenção preventiva e corretiva; consumo de energia; conectividade e infraestrutura; treinamento dos operadores; substituição de componentes (também certificação, atualizações e suporte).</p>
+<div class="box trap"><b class="t">Exemplo</b>Economia de R$ 1.000/mês com custos de R$ 400/mês → benefício líquido = <b>R$ 600/mês, não R$ 1.000</b>. Uma solução tecnológica precisa ser sustentável técnica e financeiramente.</div>
+</article>
+
+<!-- 6 -->
+<article class="sec" id="s6">
+<h2>6. Grandezas elétricas, sinais e componentes básicos</h2>
+<p class="src">Guia de Revisão §3 · Material de Estudo §2 · E-book IoT (Conceitos importantes e cap. 7)</p>
+<div class="tbl"><table>
+<tr><th>Grandeza</th><th>Significado</th><th>Unidade</th><th>Fórmula</th></tr>
+<tr><td>Tensão (U)</td><td>Diferença de potencial elétrico entre dois pontos; "força" que move os elétrons e cria a corrente</td><td>Volt (V) — medida com voltímetro</td><td>U = R × I · U = P / I</td></tr>
+<tr><td>Corrente (I)</td><td>Fluxo/movimento de cargas elétricas</td><td>Ampère (A) = C/s</td><td>I = U / R · I = Q / Δt</td></tr>
+<tr><td>Resistência (R)</td><td>Oposição à passagem da corrente</td><td>Ohm (Ω)</td><td>R = U / I</td></tr>
+<tr><td>Potência (P)</td><td>Energia elétrica utilizada por unidade de tempo</td><td>Watt (W)</td><td>P = U × I</td></tr>
+</table></div>
+<p>"Voltagem", apesar de muito falado, é apenas um termo popular.</p>
+<ul>
+<li><b>Tensão/corrente contínua (CC):</b> não muda de polaridade; praticamente constante; elétrons em sentido único (pilhas, eletrônicos de baixa tensão).</li>
+<li><b>Tensão/corrente alternada (CA):</b> muda de polaridade com o tempo; na tomada no Brasil a frequência é 60 Hz (alterna 60 vezes por segundo); usada em motores e transmissão de energia — é a que chega às casas.</li>
+</ul>
+<h3>Sinais digital e analógico</h3>
+<ul>
+<li><b>Digital:</b> estados discretos, geralmente nível baixo (0) e alto (1). Saídas digitais: lâmpadas, buzinas, ventiladores (ligado ou desligado). Entradas digitais: chaves seletoras, fins de curso, botões.</li>
+<li><b>Analógico:</b> varia continuamente (infinitos valores): sensores de temperatura, umidade, pressão, potenciômetros.</li>
+<li><b>ADC</b> converte a tensão analógica em valor digital (12 bits no ESP32).</li>
+</ul>
+<div class="box key"><b class="t">Simplificando (E-book)</b>Interruptor = sinal digital (lâmpada acesa ou apagada). Dimmer = sinal analógico (girando o potenciômetro regulamos o brilho; infinitos valores).</div>
+<h3>LED, resistor, protoboard e jumper (E-book IoT)</h3>
+<ul>
+<li><b>LED:</b> diodo emissor de luz; transforma energia elétrica em luminosa. Terminal maior = ânodo (+); menor = cátodo (−).</li>
+<li><b>Resistor:</b> controla a passagem de corrente (Efeito Joule). Necessário porque um LED ligado direto no 5 V queima.</li>
+<li><b>Código de cores:</b> 1ª faixa = 1º algarismo; 2ª = 2º algarismo; 3ª = potência de dez multiplicadora; 4ª (opcional) = imprecisão (prateado 10%, dourado 5%, sem faixa 20%). Valores: preto 0, marrom 1, vermelho 2, laranja 3, amarelo 4, verde 5, azul 6, violeta 7, cinza 8, branco 9.</li>
+<li><b>Resistor do LED</b> = (tensão de alimentação − tensão do LED) / corrente do LED. O valor pode ser acima do resultado, nunca abaixo (ex.: 150 Ω → pode usar 200 Ω ou 1 kΩ).</li>
+<li><b>Protoboard:</b> placa com furos e conexões condutoras para protótipos — dispensa solda. <b>Jumpers:</b> condutores para ligar um ponto a outro.</li>
+</ul>
+<div class="grid2">
+<figure><img loading="lazy" src="img/iot_27.jpg" alt="Valor das cores"><figcaption>E-book IoT — Valor das cores dos resistores</figcaption></figure>
+<figure><img loading="lazy" src="img/iot_29.jpg" alt="Protoboard"><figcaption>E-book IoT — Protoboard e conexões internas</figcaption></figure>
+</div>
+</article>
+
+<!-- 7 -->
+<article class="sec" id="s7">
+<h2>7. ESP32: arquitetura e escolha de pinos</h2>
+<p class="src">Apostila Guia ESP32, cap. 1 · Guia de Revisão §4 · Material de Estudo §6 · E-book IoT (cap. 3)</p>
+<p>O ESP32 é um SoC (System on a Chip) / família de microcontroladores da <b>Espressif</b>, com conectividade sem fio integrada. Combina processamento, memória, GPIOs, conversores, temporizadores, Wi-Fi e Bluetooth. <b>A escolha incorreta de um pino pode impedir a inicialização (boot) ou causar falhas.</b> Consulte sempre o pinout da placa usada.</p>
+<p>E-book IoT: o ESP-32 é uma placa de desenvolvimento de código aberto semelhante ao Arduino Uno (ambos microcontroladores), com a vantagem de ter <b>Wi-Fi e Bluetooth nativos</b>; tem 36 pinos digitais, dos quais 16 podem ser saída PWM; permite programação via <b>OTA (Over The Air)</b> pelo Wi-Fi; pode ser programado em Lua, Python, JavaScript ou na IDE do Arduino.</p>
+<div class="tbl"><table>
+<tr><th>Grupo</th><th>O que saber</th><th>Cuidado</th></tr>
+<tr><td>ADC1 / ADC2</td><td>Conversão analógico-digital de 12 bits</td><td>ADC2 não deve ser usado para leitura analógica com Wi-Fi ativo → use ADC1</td></tr>
+<tr><td>GPIO 34, 35, 36, 39</td><td>Somente entrada</td><td>Não funcionam como saída, não têm pull-up/pull-down interno e não têm PWM</td></tr>
+<tr><td>GPIO 6 a 11</td><td>Ligados à memória Flash/SPI</td><td>Não usar em circuitos externos</td></tr>
+<tr><td>GPIO 0, 2, 5, 12, 15</td><td>Strapping pins</td><td>O nível na inicialização interfere no boot</td></tr>
+<tr><td>Touch</td><td>Entradas capacitivas</td><td>Lidas com touchRead()</td></tr>
+</table></div>
+<figure class="half"><img loading="lazy" src="img/apostila_09.jpg" alt="Pinout do ESP-WROOM-32"><figcaption>Apostila — Fig. 1: Pinout do ESP-WROOM-32</figcaption></figure>
+<h3>Pinos analógicos: ADC e DAC</h3>
+<p><b>18 canais ADC de 12 bits</b> (medir tensão de bateria ou sensor):</p>
+<div class="tbl"><table>
+<tr><th>ADC1</th><th>ADC2</th></tr>
+<tr><td>CH0 (GPIO 36), CH1 (37), CH2 (38), CH3 (39), CH4 (32), CH5 (33), CH6 (34), CH7 (35)</td><td>CH0 (GPIO 4), CH1 (0), CH2 (2), CH3 (15), CH4 (13), CH5 (12), CH6 (14), CH7 (27), CH8 (25), CH9 (26)</td></tr>
+</table></div>
+<p><b>2 canais DAC de 8 bits</b> (convertem digital em analógico; úteis para gerar sinais e níveis de tensão): <b>DAC1 (GPIO 25)</b> e <b>DAC2 (GPIO 26)</b>.</p>
+<h3>Pinos da memória Flash/SPI (não usar)</h3>
+<p>GPIO 6 (SCK/CLK), GPIO 7 (SDO/SD0), GPIO 8 (SDI/SD1), GPIO 9 (SHD/SD2), GPIO 10 (SWP/SD3), GPIO 11 (CSC/CMD).</p>
+<h3>Pinos GPI (apenas entrada)</h3>
+<p>GPI34, GPI35, GPI36, GPI39 — sem resistores de pull-up/pull-down e sem PWM.</p>
+<h3>Strapping pins</h3>
+<p>Definem configurações do chip conforme o nível lógico <b>durante a inicialização</b>:</p>
+<ul>
+<li><b>GPIO0 e GPIO2 (boot mode):</b> operação normal: basta GPIO0 em nível alto. Para gravação do chip: nível baixo em ambos.</li>
+<li><b>GPIO5 (Timing of SDIO Slave):</b> controla configurações de comunicação com SD cards, junto com o GPIO15.</li>
+<li><b>GPIO12 (Voltage of Internal LDO):</b> nível alto → 1,8 V; nível baixo → 3,3 V. A tensão de 3,3 V é necessária na maioria das aplicações.</li>
+<li><b>GPIO15 (Debugging Log):</b> em nível baixo, o chip não gera log de depuração na inicialização.</li>
+</ul>
+<div class="box ok"><b class="t">Exercícios da Apostila</b><b>1.</b> Por que não é possível gravar o ESP32 com GPIO0 e GPIO2 ligados a resistores em 3,3 V? → Porque é necessário nível lógico baixo em ambos para entrar no modo de gravação.<br><b>2.</b> Consequência do GPIO12 em nível alto? → Ele controla a tensão do LDO interno (e da tensão externa): nível baixo = 3,3 V, nível alto = 1,8 V, o que pode causar efeitos indesejados.</div>
+<div class="grid2">
+<figure><img loading="lazy" src="img/apostila_10.jpg" alt="Pinos ADC"><figcaption>Apostila — Fig. 2: Pinos ADC</figcaption></figure>
+<figure><img loading="lazy" src="img/apostila_14.jpg" alt="Strapping pins"><figcaption>Apostila — Fig. 6: Strapping pins</figcaption></figure>
+</div>
+<h3>Pinos da placa (E-book IoT)</h3>
+<ul>
+<li>Portas D2 a D32: entradas e saídas digitais; D34 e D35 apenas entradas. Pinos D13 a VP e D15 a D4 funcionam como analógicos.</li>
+<li><b>GND:</b> terra/negativo comum a todos os circuitos. <b>3V3:</b> fornece 3,3 V para dispositivos externos. <b>Vin:</b> fornece a mesma tensão recebida pela alimentação externa.</li>
+<li><b>RX</b> (recebe bits) e <b>TX</b> (envia bits): comunicação serial.</li>
+<li><b>EN:</b> chip habilitado em nível alto (baixo = potência mínima); usado para reiniciar. <b>BOOT:</b> permite a gravação do programa. <b>Micro USB:</b> alimentação e envio da programação.</li>
+<li>Ao aparecer "connecting" na IDE, pressione por alguns segundos o botão <b>BOOT</b>.</li>
+</ul>
+<figure class="half"><img loading="lazy" src="img/iot_14.jpg" alt="Pinos para alimentação e comunicação"><figcaption>E-book IoT — Pinos de alimentação e de comunicação</figcaption></figure>
+</article>
+
+<!-- 8 -->
+<article class="sec" id="s8">
+<h2>8. Interrupções</h2>
+<p class="src">Apostila Guia ESP32, cap. 2 · Guia de Revisão §5 · Material de Estudo §7</p>
+<p>Os programas seguem a ordem dos comandos, mas algumas aplicações precisam executar funções <b>fora do fluxo básico</b> quando algo acontece. Na interrupção, o microcontrolador <b>para a tarefa atual, executa o trecho de código definido (ISR) e volta ao ponto em que parou</b>.</p>
+<figure class="half"><img loading="lazy" src="img/apostila_17.jpg" alt="Lógica de interrupção"><figcaption>Apostila — Fig. 9: lógica de interrupção</figcaption></figure>
+<h3>Fontes de interrupção</h3>
+<ul>
+<li><b>Interrupções externas:</b> pinos configurados para gerar interrupção por transição ou nível lógico.</li>
+<li><b>Timers:</b> temporizadores que geram interrupções em um período definido.</li>
+</ul>
+<h3>attachInterrupt(PINO, FUNÇÃO, MODO)</h3>
+<ul>
+<li><b>PINO:</b> o pino monitorado · <b>FUNÇÃO:</b> a ISR chamada quando a interrupção é detectada · <b>MODO:</b> a condição.</li>
+<li>Modos: <b>RISING</b> (borda de subida), <b>FALLING</b> (borda de descida), <b>LOW</b> (nível baixo), <b>HIGH</b> (nível alto), <b>CHANGE</b> (mudança de nível).</li>
+<li>No ESP32 a função é declarada com <code>IRAM_ATTR</code>: <code>void IRAM_ATTR nomeDaFunção() { }</code></li>
+</ul>
+<pre><code>#define button 14 //pino do botão
+#define LEDPIN 5   //pino do LED
+void IRAM_ATTR changeLed() //função de interrupção
+{
+  digitalWrite(LEDPIN, HIGH);
+}
+void setup()
+{
+  pinMode(LEDPIN, OUTPUT);
+  pinMode(button, INPUT);
+  attachInterrupt(button, changeLed, FALLING);
+  /* o pino 14, quando em nível baixo, chama changeLed() */
+  digitalWrite(LEDPIN, LOW);
+}
+void loop() { }</code></pre>
+<div class="box key"><b class="t">Ideia central</b>A ISR deve ser <b>curta e rápida</b>. Interrupção não significa executar tudo dentro da ISR: ela serve para reagir rapidamente ao evento e deixar o processamento principal organizado. Útil para botões, pulsos, eventos externos e temporizadores.</div>
+<div class="tbl"><table><tr><th>Interrupção</th><th>delay()</th></tr><tr><td>Reage ao evento e desvia a execução temporariamente</td><td>Mantém o fluxo esperando e bloqueia outras tarefas</td></tr></table></div>
+<p class="note" style="font-size:.9rem;color:var(--muted)">Informação complementar (Material de Estudo): IRAM é a memória interna de instruções do ESP32; IRAM_ATTR faz o código da ISR ficar nela, para rodar mesmo quando a Flash não está acessível.</p>
+<p><b>Exercícios da Apostila:</b> 1) com interrupção externa, exiba uma mensagem no monitor serial quando um botão for pressionado; 2) exiba quantas vezes foi pressionado. Para aprofundar: pesquise "debounce" e compare o código com e sem debounce.</p>
+</article>
+
+<!-- 9 -->
+<article class="sec" id="s9">
+<h2>9. Timers de hardware</h2>
+<p class="src">Apostila Guia ESP32, cap. 3 · Guia de Revisão §6 · Material de Estudo §8</p>
+<p>Timers (temporizadores) são contadores de hardware que programam <b>eventos relacionados com o tempo de maneira precisa</b>; podem estar ligados às interrupções e são controlados por registradores especiais. Controlam o tempo das tarefas <b>sem bloquear o fluxo do código</b> como o <code>delay()</code>.</p>
+<ul>
+<li>O ESP32 tem <b>2 ou 4 temporizadores por hardware</b>, conforme o modelo (ESP32: 4; S2: 4; S3: 4; C3: 2; C6: 2; H2: 2).</li>
+<li>Genéricos de <b>64 bits</b> (54 bits no ESP32-C3), com pré-escalonadores de <b>16 bits</b>.</li>
+<li>Contam de forma progressiva ou regressiva; podem ser parados e retomados; podem ter <b>recarga automática</b> e gerar interrupção ao atingir o valor programado; intervalos ajustáveis durante a execução.</li>
+<li>Usos: PWM, controle de LEDs, amostragem de sensores, temporização, eventos periódicos.</li>
+</ul>
+<p class="formula">Velocidade do timer (Hz) = Frequência do relógio do temporizador / Pré-escalonador</p>
+<p>Com clock de 80 MHz: prescaler 1 → 80 MHz; <b>prescaler 80 → 1 MHz</b> = 1.000.000 ticks por segundo → <b>1 tick = 1 µs</b>. O prescaler divide a frequência para criar o "tick" que incrementa o contador; a ISR dispara após um número de ticks.</p>
+<p>No uso comum, o MCU executa o loop principal; quando a interrupção do temporizador ocorre, ele pausa o loop, executa a ISR e retoma de onde parou.</p>
+<pre><code>#define LED 12
+#define BUTTON 2
+hw_timer_t *My_timer = NULL;          //Instanciação do timer
+void IRAM_ATTR onTimer()              //Função chamada pela interrupção
+{
+  digitalWrite(LED, HIGH);            // Liga a LED
+}
+void setup()
+{
+  pinMode(LED, OUTPUT);
+  digitalWrite(LED, LOW);
+  pinMode(BUTTON, INPUT_PULLUP);
+  My_timer = timerBegin(0, 80, true);            //clock dividido por 80 = 1MHz
+  timerAttachInterrupt(My_timer, &amp;onTimer, true); //Executa onTimer no limite
+  timerAlarmWrite(My_timer, 3000000, true);      //3 segundos
+}
+void loop()
+{
+  if (!digitalRead(BUTTON))
+  {
+    timerAlarmEnable(My_timer);
+  }
+}</code></pre>
+<p>O loop só verifica o botão; ao ser pressionado, o timer conta 3 segundos e a interrupção acende o LED — <b>sem delay()</b>. Exercício: usando os timers, conte o tempo e mostre no monitor serial.</p>
+<div class="grid2">
+<figure><img loading="lazy" src="img/apostila_24.jpg" alt="Timers no ESP32"><figcaption>Apostila — Tabela 1 e Fig. 10: timers do ESP32</figcaption></figure>
+<figure><img loading="lazy" src="img/apostila_25.jpg" alt="Interrupções do temporizador"><figcaption>Apostila — Interrupções do temporizador e Fórmula 1</figcaption></figure>
+</div>
+</article>
+
+<!-- 10 -->
+<article class="sec" id="s10">
+<h2>10. Execução em dois núcleos (dual core)</h2>
+<p class="src">Apostila Guia ESP32, cap. 4 · Guia de Revisão §7 · Material de Estudo §9</p>
+<p>Processador com <b>dois núcleos em um único chip</b>: permite tarefas simultâneas, aumentando o poder de processamento sem depender só de aumentar o clock. Ex.: um núcleo gerencia o Wi-Fi enquanto o outro lê sensores (ou Task1 no Core 0 pisca o LED1 a cada 1000 ms e Task2 no Core 1 pisca o LED2 a cada 700 ms).</p>
+<ul>
+<li><b>Melhor desempenho com multitarefa:</b> códigos em núcleos separados, tarefas simultâneas.</li>
+<li><b>Eficiência energética:</b> distribuir tarefas dá mais controle/economia de energia e maior vida útil da bateria.</li>
+<li><b>Maior rapidez na resposta</b> do sistema como um todo; reduz gargalos; melhor distribuição do processamento.</li>
+</ul>
+<div class="box trap"><b class="t">Atenção</b>Ter dois núcleos <b>não</b> torna qualquer programa automaticamente mais rápido. A divisão precisa ser planejada.</div>
+<figure class="half"><img loading="lazy" src="img/apostila_32.jpg" alt="Dual core"><figcaption>Apostila — Fig. 12: exemplo dos dois núcleos</figcaption></figure>
+<p>Exercício da Apostila: fazer dois LEDs (pinos 4 e 5) piscarem independentemente, um em cada núcleo.</p>
+</article>
+
+<!-- 11 -->
+<article class="sec" id="s11">
+<h2>11. Modos de economia de energia (sleep modes)</h2>
+<p class="src">Apostila Guia ESP32, cap. 5 · Guia de Revisão §8 · Material de Estudo §10</p>
+<p>Wi-Fi e Bluetooth gastam muita energia mesmo em repouso. Os modos de energia desligam partes do ESP32 quando não são necessárias, aumentando a duração da bateria. O ESP32 tem <b>5 modos</b>:</p>
+<div class="tbl"><table>
+<tr><th>Modo</th><th>Estado</th><th>Consumo</th><th>Uso / despertar</th></tr>
+<tr><td><b>Active</b></td><td>Modo padrão; todas as funções ativas</td><td>80–260 mA (o menos eficiente)</td><td>Processamento e comunicação contínuos</td></tr>
+<tr><td><b>Modem Sleep</b></td><td>Wi-Fi/Bluetooth desativados quando não requisitados; CPU e o resto podem operar normalmente</td><td>3–20 mA</td><td>Economia mantendo processamento; o rádio volta por temporizador ou eventos de transmissão/recepção</td></tr>
+<tr><td><b>Light Sleep</b></td><td>CPU e rádio pausados/desligados; <b>RAM permanece ativa</b></td><td>~0,8 mA</td><td>Despertar rápido por GPIO, timer ou UART</td></tr>
+<tr><td><b>Deep Sleep</b></td><td>CPU e RAM principal desligadas; RTC/ULP disponíveis</td><td>10–150 µA</td><td>Sensores a bateria por longos períodos; acorda por timers, eventos externos, ULP Coprocessor e pinos touch</td></tr>
+<tr><td><b>Hibernation</b></td><td>Desliga CPU, RAM e a maior parte do RTC; só um timer RTC e alguns GPIO RTC ficam para acordar; <b>não é possível armazenar dados</b></td><td>~2,5 µA</td><td>Economia máxima; acessado pelo deep sleep sem guardar nada no RTC</td></tr>
+</table></div>
+<ul>
+<li><b>Light Sleep:</b> retorno rápido porque a RAM continua ativa.</li>
+<li><b>Deep Sleep:</b> consumo muito menor, mas o despertar se aproxima de uma reinicialização.</li>
+<li>Nos modos mais profundos, comunicação e coleta normal ficam temporariamente indisponíveis: o sistema acorda, mede, envia e volta a dormir. Quanto mais profundo o sono, menor o consumo e maior o custo para retomar.</li>
+</ul>
+<div class="box trap"><b class="t">Atenção</b>Ordem de consumo: <b>Active &gt; Modem &gt; Light &gt; Deep &gt; Hibernation</b>. Cuidado com mA × µA.</div>
+</article>
+
+<!-- 12 -->
+<article class="sec" id="s12">
+<h2>12. Função touch</h2>
+<p class="src">Apostila Guia ESP32, cap. 6</p>
+<p>O ESP32 tem suporte nativo a botões de toque <b>capacitivos</b>: detectam um objeto condutor (como o dedo), que varia a capacitância do pino.</p>
+<div class="tbl"><table><tr><th>Touch</th><td>T0 (GPIO 4)</td><td>T1 (GPIO 0)</td><td>T2 (GPIO 2)</td><td>T3 (GPIO 15)</td><td>T4 (GPIO 13)</td></tr><tr><th>Touch</th><td>T5 (GPIO 12)</td><td>T6 (GPIO 14)</td><td>T7 (GPIO 27)</td><td>T8 (GPIO 33)</td><td>T9 (GPIO 32)</td></tr></table></div>
+<p>Leitura: <code>touchRead(GPIO Touch);</code> — retorna o valor capacitivo. <b>O argumento é o número do pino, não do touch:</b> <code>touchRead(15);</code> acessa o T3; <code>touchRead(3);</code> retorna erro. O simulador Wokwi ainda não suporta touch.</p>
+<figure class="half"><img loading="lazy" src="img/apostila_43.jpg" alt="Pinos touch"><figcaption>Apostila — Fig. 15: pinos touch</figcaption></figure>
+</article>
+
+<!-- 13 -->
+<article class="sec" id="s13">
+<h2>13. Protocolos de comunicação: UART, I2C e SPI</h2>
+<p class="src">Guia de Revisão §9 · Material de Estudo §11 · Guia de Programação ESP32 (Protocolos)</p>
+<div class="tbl"><table>
+<tr><th></th><th>UART</th><th>I2C</th><th>SPI</th></tr>
+<tr><td>Tipo</td><td>Serial <b>assíncrono</b></td><td>Serial síncrono</td><td>Serial síncrono</td></tr>
+<tr><td>Sinais</td><td>TX, RX, GND</td><td>SDA (dados) e SCL (clock)</td><td>MOSI, MISO, SCK, CS (SS)</td></tr>
+<tr><td>Ponto forte</td><td>Simples, direto</td><td>Vários dispositivos no mesmo barramento, por endereço; economiza pinos</td><td>Alta velocidade; comunicação simultânea nos dois sentidos</td></tr>
+<tr><td>Atenção</td><td>Sem linha de clock; mesmo baud rate nos dois lados</td><td>Distâncias curtas, velocidade moderada</td><td>Mais fios; normalmente um CS por periférico</td></tr>
+<tr><td>Usos</td><td>GPS, Bluetooth, monitor serial, comunicação entre dispositivos</td><td>Sensores, RTC, displays, ADC/DAC, EEPROM</td><td>RFID, memória Flash, cartões, periféricos rápidos</td></tr>
+</table></div>
+<div class="box trap"><b class="t">Atenção</b>UART não tem clock, por isso o <b>baud rate igual</b> dos dois lados é obrigatório. I2C identifica dispositivos por <b>endereço</b>, enquanto SPI seleciona por <b>CS</b>.</div>
+<h3>UART — Universal Asynchronous Receiver/Transmitter</h3>
+<p>Uma das formas mais simples de comunicação serial. Transmissão em série (um bit por vez), bits agrupados em bytes, com taxa fixa chamada <b>baud rate</b>. Pino <b>TX</b> envia, <b>RX</b> recebe. Usada entre microcontroladores, sensores, armazenamento e em módulos Bluetooth e Wi-Fi. Exemplo: módulo GPS GY-GPS6MV2.</p>
+<div class="box warn"><b class="t">Diferença entre as fontes</b>O texto do Guia de Programação ESP32 diz que a UART "é baseada em um sinal de clock, gerado por um dispositivo" e que é "unidirecional". Os resumos, o Banco de perguntas e as provas tratam a UART como <b>assíncrona, sem linha dedicada de clock</b> — é essa a resposta cobrada (ex.: prova A2, questão 03; V/F "A UART utiliza obrigatoriamente uma linha dedicada de clock" = <b>Falso</b>).</div>
+<h3>SPI — Serial Peripheral Interface</h3>
+<p>Desenvolvido pela Motorola nos anos 1980. Quatro linhas: <b>MOSI</b> (Master Out Slave In), <b>MISO</b> (Master In Slave Out), <b>SCK</b> (clock) e <b>SS</b> (Slave Select). O mestre (geralmente o MCU) controla o SS para escolher o escravo; os dados podem ir nos dois sentidos simultaneamente (MOSI e MISO), sincronizados pelo SCK. Alta velocidade, fácil de implementar, baixo overhead — usado em memória flash, controle de motores, sensores, relógios RTC.</p>
+<p><b>Limitações:</b> não tem protocolo de confirmação de recebimento e <b>não suporta endereçamento de dispositivos</b>.</p>
+<figure class="half"><img loading="lazy" src="img/guia_21.jpg" alt="Comunicação SPI"><figcaption>Guia de Programação — Fig. 14: comunicação SPI (mestre × escravo)</figcaption></figure>
+<h3>I²C — Inter-Integrated Circuit (I2C, IIC)</h3>
+<p>Desenvolvido pela Philips (hoje NXP) em 1982 para dispositivos de baixa velocidade: sensores, ADC, DAC, memórias EEPROM. Apenas duas linhas: <b>SDA</b> envia e recebe dados; <b>SCL</b> sincroniza. Vários dispositivos no mesmo barramento, <b>cada um com endereço único</b>.</p>
+<p>Velocidades: <b>standard mode 100 kbps</b> e <b>fast mode 400 kbps</b>; também high-speed (3,4 Mbps) e ultra-fast (5 Mbps), não compatíveis com todos os dispositivos. Vantagens: simplicidade e menos pinos. Desvantagem: pode sofrer interferência eletromagnética (EMI) por baixa voltagem e fios longos com muitos dispositivos.</p>
+<p>Na prática: biblioteca <code>Wire.h</code> — <code>Wire.begin()</code>, <code>Wire.beginTransmission(endereço)</code>, <code>Wire.write(dado)</code>, <code>Wire.endTransmission()</code> (ver prova A2, questão 04). No ESP32 do E-book, o LCD I2C usa SDA = D21 e SCL = D22.</p>
+</article>
+
+<!-- 14 -->
+<article class="sec" id="s14">
+<h2>14. Internet das Coisas e arquitetura dos projetos</h2>
+<p class="src">Guia de Revisão §10 · Material de Estudo §12 · E-book IoT · Guia de Programação ESP32</p>
+<p><b>IoT (Internet of Things):</b> objetos físicos com sensores, software e outras tecnologias, capazes de <b>coletar e trocar dados</b> com outros dispositivos e sistemas pela internet — de objetos domésticos a ferramentas industriais. Segundo a Statista, os dispositivos conectados passaram de <b>17 bilhões em 2024</b>, com estimativa de <b>29 bilhões até 2030</b>. O ESP32 é apropriado porque integra Wi-Fi e Bluetooth.</p>
+<h3>Fluxo completo</h3>
+<div class="flow"><span>Sensores</span><i>→</i><span>ESP32</span><i>→</i><span>Wi-Fi/HTTP</span><i>→</i><span>PHP/servidor</span><i>→</i><span>MySQL</span><i>→</i><span>Grafana</span></div>
+<div class="tbl"><table>
+<tr><th>Etapa</th><th>Função</th></tr>
+<tr><td>Sensores</td><td>Medem</td></tr>
+<tr><td>ESP32</td><td>Lê, processa e envia por requisição HTTP</td></tr>
+<tr><td>PHP/servidor</td><td>Recebe e valida</td></tr>
+<tr><td>MySQL</td><td>Persiste (armazena) os dados</td></tr>
+<tr><td>Grafana</td><td>Consulta o banco e mostra em painéis</td></tr>
+</table></div>
+<h3>Como o Guia de Programação monta esse fluxo</h3>
+<ul>
+<li><b>IDE do Arduino</b> + placas ESP32/ESP8266 (em Preferências → "URLs Adicionais para Gerenciadores de Placas": <code>https://dl.espressif.com/dl/package_esp32_index.json</code>; depois Ferramentas → Placa → Gerenciador de Placas → ESP32).</li>
+<li><b>XAMPP:</b> pacote livre com Apache, MySQL, PHP e Perl ("X" = cross-platform) para um servidor web local.</li>
+<li><b>Circuito ESP32 + DHT11 + BMP180</b> (I2C: SDA GPIO21, SCL GPIO23 no código; DHT11 no pino 17). Bibliotecas: "DHT sensor library for ESP" e "Adafruit BMP085 Library" (compatível com BMP180).</li>
+<li>O ESP32 conecta ao Wi-Fi e envia uma requisição <b>GET</b> a cada 10 segundos para <code>dados.php</code> com os parâmetros (tempbmp, pressao, altitude, tempdht, umidade).</li>
+<li><b>phpMyAdmin</b> (<code>http://localhost/phpmyadmin/</code>): cria o banco <code>sensores</code> e a tabela <code>meteorologia</code> (id, data, tempbmp, pressao, altitude, tempdht, umidade).</li>
+<li><b>API em PHP:</b> <code>db.php</code> (credenciais de conexão com o MySQL) e <code>dados.php</code> (valida os dados, remove caracteres de ataque com strip_tags/trim e faz o INSERT).</li>
+<li><b>Grafana</b> (<code>http://localhost:3000</code>): plataforma open source de visualização — gráficos, medidores, tabelas, mapas, alertas; adiciona-se o MySQL como Data Source e cria-se um Dashboard com painéis (usuário root, senha em branco no XAMPP).</li>
+<li>MQTT (Message Queue Telemetry Transport) é citado como ferramenta de visualização facilitada pelas placas ESP32/ESP8266.</li>
+</ul>
+<figure class="half"><img loading="lazy" src="img/guia_23.jpg" alt="Circuito ESP32 DHT11 BMP180"><figcaption>Guia de Programação — Fig. 15: montagem dos sensores no ESP32</figcaption></figure>
+<h3>ESP32 como servidor web e Blynk</h3>
+<p>O ESP32 também pode <b>hospedar uma página web</b>: a biblioteca <b>WebServer</b> cria o servidor; <b>rotas</b> comandam LEDs e relés; <b>handleClient()</b> processa as solicitações. Acessa-se pelo IP mostrado no Monitor Serial (CTRL + SHIFT + M), com o dispositivo na mesma rede Wi-Fi. Vantagens (E-book): não depende de apps de terceiros nem de internet externa; mais leve e rápido; visual personalizável com HTML e CSS.</p>
+<p><b>Blynk:</b> app para IoT que comunica o celular com o ESP32 via Wi-Fi ou Bluetooth. Usa <b>templates</b>, <b>datastreams</b> com <b>pinos virtuais</b> (V0, V1, V2…), dispositivos e um token (Device Info); widgets como botões, medidores (gauge) e display; eventos e notificações.</p>
+</article>
+
+<!-- 15 -->
+<article class="sec" id="s15">
+<h2>15. Sensores, módulos, relé e projetos do e-book</h2>
+<p class="src">Guia de Revisão §11–12 · Material de Estudo §13 · E-book IoT caps. 7–15</p>
+<div class="tbl"><table>
+<tr><th>Componente</th><th>Função</th><th>Observação</th></tr>
+<tr><td>DHT11</td><td>Temperatura e umidade do ar</td><td>Digital. Lê 0 a 50 °C e umidade de 20 a 90%; termistor NTC + sensor HR202; comunica por sinal serial de uma via</td></tr>
+<tr><td>BMP180</td><td>Temperatura e pressão atmosférica</td><td>Comunicação I2C; permite estimar altitude</td></tr>
+<tr><td>Sensor de chuva</td><td>Detecta água/chuva (gotas, neve)</td><td>Saída analógica e digital. Seco = saída alta; chuva = baixa. Limite ajustado no potenciômetro (D0). Placa com níquel contra oxidação</td></tr>
+<tr><td>Umidade do solo (higrômetro)</td><td>Condição do solo</td><td>A0 = leitura proporcional (melhor resolução, via conversor AD); D0 = limiar ajustável no potenciômetro. Seco = HIGH, úmido = LOW. 3,3 a 5 V</td></tr>
+<tr><td>RFID MFRC522</td><td>Leitura de cartões/tags</td><td>Chip da NXP; SPI; 13,56 MHz; cartões padrão Mifare; baixo consumo</td></tr>
+<tr><td>Display LCD 16×2 I2C</td><td>Escrever textos e sinalizações</td><td>Controlador HD44780; com módulo I2C usa só SDA e SCL</td></tr>
+<tr><td>Relé</td><td>Comuta cargas maiores</td><td>Separa o sinal de controle dos contatos da carga</td></tr>
+<tr><td>Mini bomba RS385</td><td>Bombear água</td><td>1500 a 2000 ml/min; 9 a 15 V; elevação até 3 m; aspiração até 2 m</td></tr>
+</table></div>
+<div class="grid2">
+<figure><img loading="lazy" src="img/iot_68.jpg" alt="Sensor DHT11"><figcaption>E-book IoT — Sensor DHT11</figcaption></figure>
+<figure><img loading="lazy" src="img/iot_114.jpg" alt="Sensor de umidade do solo"><figcaption>E-book IoT — Sensor de umidade do solo</figcaption></figure>
+<figure><img loading="lazy" src="img/iot_91.jpg" alt="Sensor de chuva"><figcaption>E-book IoT — Módulo sensor de chuva</figcaption></figure>
+<figure><img loading="lazy" src="img/iot_104.jpg" alt="Módulo RFID"><figcaption>E-book IoT — Módulo RFID MFRC522</figcaption></figure>
+</div>
+<h3>Módulo relé e segurança</h3>
+<p>Permite que uma saída digital do ESP32 controle lâmpadas, ventiladores, motores (AC ou DC), bombas, eletroímãs, solenoides e lâmpadas incandescentes. Controle: <b>VCC, GND e IN</b>. A carga vai nos contatos <b>NO</b> (normalmente aberto) e <b>NC</b> (normalmente fechado). O módulo do e-book tem 2 canais, carga nominal <b>10A/250VAC, 10A/125VAC, 10A/30VDC</b>, com LED por canal.</p>
+<ul>
+<li>Verifique sempre a <b>tensão e a corrente nominais</b> do módulo.</li>
+<li>O ESP32 envia <b>apenas o sinal de comando</b>; a rede elétrica <b>nunca</b> deve chegar aos GPIOs.</li>
+<li>O circuito de baixa tensão e o circuito da carga têm funções diferentes (separados).</li>
+<li>Trabalhos com rede elétrica exigem <b>profissional capacitado</b> (risco de choque e incêndio).</li>
+<li>Ligação do e-book: Vin → VCC (o relé precisa de 5 V); GND → GND; D4 → IN1; D5 → IN2. Desconecte a alimentação do relé durante o upload do código.</li>
+</ul>
+<div class="box warn"><b class="t">Atenção</b>Os materiais apresentam <b>módulos relé prontos</b>; não detalham o circuito interno de acionamento e proteção de um relé comum.</div>
+<figure class="half"><img loading="lazy" src="img/iot_52.jpg" alt="Módulo relé"><figcaption>E-book IoT — Módulo relé de 2 canais</figcaption></figure>
+<h3>Projetos do e-book (resumo)</h3>
+<ul>
+<li><b>Controlando LEDs:</b> 3 LEDs com resistores de 330 Ω (pinos 32, 26 e 13) pelo Blynk (V0, V1, V2) ou por página web no ESP32.</li>
+<li><b>Lâmpada e ventilador:</b> relé de 2 canais (K1 lâmpada, K2 ventoinha) pelo Blynk ou web.</li>
+<li><b>Monitoramento de temperatura:</b> DHT11 (pino 1 → 3,3 V; pino 2 → D4; pino 3 sem uso; pino 4 → GND); medidores no Blynk (V6 temperatura, V0 umidade); versão web calcula também as médias.</li>
+<li><b>Controle de temperatura:</b> DHT11 + relé + ventilador; define-se uma temperatura máxima e o relé liga o ventilador automaticamente.</li>
+<li><b>Alerta de chuva:</b> sensor de chuva (D0 → D13) e notificação no celular pelo Blynk.</li>
+<li><b>Display LCD 16×2 I2C:</b> GND → GND; VCC → Vin; SDA → D21; SCL → D22; biblioteca LiquidCrystal I2C.</li>
+<li><b>Controle de acesso com RFID:</b> RC522 (SDA → D2, SCK → D4, MOSI → D5, MISO → D18, RST → D22, 3,3 V, IRQ sem ligação), buzzer (D15) e LCD (SDA D19, SCL D21); site para cadastrar até 20 tags e ver registros de acesso.</li>
+<li><b>Irrigação automática:</b> sensor de umidade (A0 → D34) + relé (D14 → IN1) + mini bomba (fonte 9–12 V); umidade mínima padrão de 40%, ajustável no site. <b>Como é totalmente autônomo, continua funcionando mesmo com instabilidade no Wi-Fi.</b></li>
+<li><b>Projeto final:</b> casa autônoma — iluminação, temperatura e irrigação em um único site.</li>
+</ul>
+</article>
+
+<!-- 16 -->
+<article class="sec" id="s16">
+<h2>16. Revisão final: fórmulas, pegadinhas e como responder</h2>
+<p class="src">Resumo para a prova p. 9 · Guia de Revisão p. 8 · Material de Estudo p. 1 e 8</p>
+<h3>Folha de fórmulas</h3>
+<div class="tbl"><table>
+<tr><th>Tema</th><th>Fórmula / ideia</th></tr>
+<tr><td>Lei de Ohm / potência</td><td>U = R × I · I = U / R · R = U / I · P = U × I</td></tr>
+<tr><td>Energia</td><td>E = P × t (W × h = Wh)</td></tr>
+<tr><td>Latência total</td><td>Soma dos tempos das etapas do caminho crítico</td></tr>
+<tr><td>Taxa de falhas</td><td>falhas / operações × 100</td></tr>
+<tr><td>Disponibilidade</td><td>(tempo total − indisponível) / tempo total × 100</td></tr>
+<tr><td>Variação percentual</td><td>(novo − antigo) / antigo × 100</td></tr>
+<tr><td>Benefício líquido</td><td>benefício/economia − custos operacionais</td></tr>
+<tr><td>ROI</td><td>(benefícios − investimento) / investimento × 100</td></tr>
+<tr><td>Payback</td><td>investimento / benefício líquido periódico</td></tr>
+<tr><td>Custo unitário</td><td>custo total / quantidade produzida</td></tr>
+<tr><td>Timer</td><td>frequência do relógio / prescaler (80 MHz / 80 = 1 MHz → 1 tick = 1 µs)</td></tr>
+<tr><td>Resistor do LED</td><td>(tensão de alimentação − tensão do LED) / corrente do LED</td></tr>
+</table></div>
+<h3>Pegadinhas que valem ponto</h3>
+<ul>
+<li><b>Precisão ≠ acurácia:</b> consistência não garante proximidade do valor real.</li>
+<li><b>Falhar pouco ≠ alta disponibilidade:</b> a recuperação pode demorar.</li>
+<li><b>ROI positivo ≠ análise completa:</b> período, fluxo de caixa, custos e critérios importam.</li>
+<li><b>Payback curto ≠ bom sistema:</b> segurança, confiabilidade e desempenho também contam.</li>
+<li><b>Protótipo funcionando ≠ produto pronto:</b> faltam fabricação, testes, certificação, logística e suporte.</li>
+<li><b>Mais desempenho ≠ melhor escolha:</b> pode aumentar energia, preço e complexidade.</li>
+<li><b>Dashboard</b> não cria qualidade por si só; ele torna indicadores observáveis.</li>
+<li>A plataforma deve seguir <b>requisitos da aplicação</b>, não preferência pessoal.</li>
+<li>ADC2 ✗ com Wi-Fi (use ADC1); GPIO 34/35/36/39 só entrada; GPIO 6–11 = Flash; strapping 0, 2, 5, 12, 15.</li>
+<li>Dois núcleos não deixam tudo mais rápido automaticamente; adicionar funções não melhora sempre o produto.</li>
+</ul>
+<div class="box ok"><b class="t">Modelo de resposta discursiva</b>1) Declare os requisitos e KPIs. 2) Compare alternativas e trade-offs. 3) Escolha a plataforma e justifique. 4) Considere custo total, escala, energia, confiabilidade e prazo. 5) Explique como validar técnica e financeiramente.</div>
+<h3>Mapa de revisão para a véspera</h3>
+<div class="tbl"><table>
+<tr><th>Tema</th><th>Frase para recordar</th></tr>
+<tr><td>Sistema embarcado</td><td>Computação dedicada a uma função específica</td></tr>
+<tr><td>Firmware</td><td>Software que controla o hardware</td></tr>
+<tr><td>Ciclo</td><td>Sensor percebe, microcontrolador decide, atuador age</td></tr>
+<tr><td>Interrupção</td><td>Resposta rápida a um evento</td></tr>
+<tr><td>Timer</td><td>Tempo preciso sem bloquear o programa</td></tr>
+<tr><td>Dual core</td><td>Distribuição de tarefas entre dois núcleos</td></tr>
+<tr><td>Light Sleep</td><td>RAM preservada e retorno rápido</td></tr>
+<tr><td>Deep Sleep</td><td>Consumo mínimo e despertar semelhante a reinício</td></tr>
+<tr><td>UART</td><td>TX/RX, assíncrona e mesmo baud rate</td></tr>
+<tr><td>I2C</td><td>SDA/SCL e vários endereços no mesmo barramento</td></tr>
+<tr><td>SPI</td><td>Alta velocidade, quatro sinais principais e seleção CS</td></tr>
+<tr><td>IoT</td><td>Objetos conectados coletando e trocando dados</td></tr>
+<tr><td>Relé</td><td>Sinal pequeno comandando carga maior</td></tr>
+<tr><td>Trade-off</td><td>Ganhar em uma característica pode custar em outra</td></tr>
+</table></div>
+<h3>Limites do material</h3>
+<div class="box warn"><b class="t">O que os materiais não desenvolvem</b>Os documentos não desenvolvem de forma suficiente <b>prioridades do FreeRTOS, watchdog, mutexes, semáforos</b> e o <b>circuito interno de proteção de um relé comum</b>. O Banco de perguntas traz esses pontos como "informação complementar (fora dos resumos)" em três respostas (FreeRTOS, estabilidade do firmware e proteção do relé) — veja na aba Questões.</div>
+</article>
+
+</div></div>
+</section>
+
+<!-- ===================================================== QUESTÕES ===================================================== -->
+<section id="questoes" class="view">
+<div class="intro">
+<p><b>Todas as perguntas do material</b>, sem alterações: provas A1 e A2 (digitalizadas e fotos), Banco de perguntas, exercícios do Guia de Revisão e perguntas-relâmpago do Resumo. Trechos cortados nas fotos aparecem como […].</p>
+<p>Responda tudo e toque em <b>Corrigir</b>. Você verá as certas e erradas, o motivo e <b>onde está no material</b>. Nas discursivas, compare com a resposta do material e marque se acertou. As respostas ficam salvas neste aparelho.</p>
+</div>
+<div class="qbar">
+  <label for="fSet">Fonte</label><select id="fSet"></select>
+  <label for="fTipo">Tipo</label><select id="fTipo"><option value="all">Todas</option><option value="obj">Objetivas e V/F</option><option value="disc">Discursivas</option></select>
+  <span id="showWrap" style="display:none"><label for="fShow">Mostrar</label> <select id="fShow"><option value="all">Todas</option><option value="bad">Só as erradas</option><option value="ok">Só as certas</option></select></span>
+  <div class="progress"><div class="bar" id="qprog"><i></i></div><small id="qprogTxt"></small></div>
+</div>
+<div id="onlyInfo" class="intro" style="display:none">Refazendo só as que você errou. <button class="btn" id="btnTodas">Voltar para todas</button></div>
+<div id="score" class="score" style="display:none"></div>
+<div id="qlist"></div>
+<div class="qbar" style="justify-content:center">
+  <button class="btn pri" id="btnCorrigir" disabled>✔ Corrigir</button>
+  <button class="btn" id="btnCorrigirJa" style="display:none">Corrigir agora (as em branco contam como erradas)</button>
+  <button class="btn pink" id="btnErradas" style="display:none">↺ Refazer só as erradas</button>
+  <button class="btn" id="btnRefazer" style="display:none">Recomeçar</button>
+</div>
+</section>
+
+<!-- ===================================================== FLASHCARDS ===================================================== -->
+<section id="flashcards" class="view">
+<div class="fcwrap">
+<div class="qbar">
+  <label for="fcDeck">Baralho</label><select id="fcDeck" style="flex:1;min-width:0"></select>
+  <button class="btn" id="fcShuffle">🔀 Embaralhar</button>
+  <button class="btn" id="fcOrder">Ordem original</button>
+  <button class="btn" id="fcReset">Limpar marcações</button>
+</div>
+<p class="hint">Toque no cartão para virar · deslize ou use ← → para navegar · espaço vira o cartão</p>
+<div class="card3d"><div class="fc" id="fc">
+  <div class="face front"><span class="lbl">Pergunta</span><div class="txt" id="fcFront"></div><span class="from" id="fcFrom"></span></div>
+  <div class="face back"><span class="lbl">Resposta</span><div class="txt" id="fcBack"></div><span class="from" id="fcFrom2"></span></div>
+</div></div>
+<div class="fcnav">
+  <button class="btn" id="fcPrev">← Anterior</button>
+  <button class="btn" id="fcRev">↺ Revisar</button>
+  <button class="btn pri" id="fcSei">✔ Sei</button>
+  <button class="btn" id="fcNext">Próximo →</button>
+</div>
+<div class="fccount" id="fcCount"></div>
+</div>
+</section>
+</main>
+
+<div id="lightbox"><img alt=""></div>
+<script src="data-questoes.js"></script>
+<script src="data-flashcards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
