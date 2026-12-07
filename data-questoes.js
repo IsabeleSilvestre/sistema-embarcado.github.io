@@ -1,5 +1,5 @@
 /* Todas as perguntas foram transcritas do material da pasta "material".
-   Nenhuma pergunta foi criada ou alterada. Trechos ilegíveis ou cortados nas fotos aparecem como […]. */
+   Nenhuma pergunta foi criada ou alterada; questões repetidas ou muito parecidas foram retiradas. Trechos ilegíveis ou cortados nas fotos aparecem como […]. */
 
 const SETS = {
   a1v1: {nome:"Prova A1 — 29/09/2026 (turma ...6B)", fonte:"Digitalizado_20261202-1915.pdf, páginas 7 a 10"},
@@ -7,8 +7,7 @@ const SETS = {
   a2v1: {nome:"Prova A2 — 24/11/2026", fonte:"Digitalizado_20261202-1915.pdf, páginas 2 a 6"},
   a2v2: {nome:"Prova A2 — outra versão (fotos)", fonte:"Fotos WhatsApp 2026-12-03 10.27.24 / 10.27.25"},
   banco:{nome:"Banco de perguntas para a prova", fonte:"Perguntas_e_Respostas_Sistemas_Embarcados (1).pdf"},
-  guia: {nome:"Guia de Revisão — exercícios (sem repetidas)", fonte:"Guia_de_Revisao_Sistemas_Embarcados_ESP32.pdf, p. 9 a 13"},
-  rel:  {nome:"Resumo para a prova — perguntas-relâmpago (sem repetidas)", fonte:"resumo_sistemas_embarcados_prova.pdf, p. 10"}
+  guia: {nome:"Guia de Revisão — exercícios (sem repetidas)", fonte:"Guia_de_Revisao_Sistemas_Embarcados_ESP32.pdf, p. 9 a 13"}
 };
 
 /* gab: "prof" = gabarito pela correção do professor na prova;
@@ -119,7 +118,7 @@ const QUESTOES = [
  code:"const int pinoPot = 34;\nconst int pinoLED = 25;\n\nint valorSensor = 0;\nint brilho = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(pinoPot, INPUT);\n  pinMode(pinoLED, OUTPUT);\n}\n\nvoid loop() {\n  valorSensor = analogRead(pinoPot);\n\n  brilho = map(valorSensor, 0, 4095, 0, 255);\n\n  analogWrite(pinoLED, brilho);\n\n  Serial.print(\"Valor do sensor: \");\n  Serial.println(valorSensor);\n\n  Serial.print(\"Brilho do LED: \");\n  Serial.println(brilho);\n\n  delay(300);\n}",
  stem2:"Considerando o funcionamento do código, assinale a alternativa correta.",
  opts:["A função map() transforma a leitura analógica em uma mensagem de texto, permitindo que o LED interprete diretamente o valor recebido.","A função analogRead() retorna valores entre 0 e 255, enquanto analogWrite() realiza leituras entre 0 e 4095.","A função map() converte proporcionalmente a leitura de 0 a 4095 para uma faixa de 0 a 255, permitindo utilizar o resultado no controle PWM do LED.","O comando analogWrite() realiza a leitura da luminosidade do ambiente, enquanto analogRead() controla o brilho do LED.","A função map() é responsável por estabelecer a comunicação entre o ESP32 e o potenciômetro por meio de SDA e SCL."],ans:"C",
- why:"O ADC do ESP32 é de 12 bits (leitura de 0 a 4095); o potenciômetro é exemplo de sinal analógico. O pino 34 é \"somente de entrada\", correto para o potenciômetro. O pino 25 pode gerar saída; o ESP32 tem saídas PWM (\"controle de dispositivos variando a intensidade\"). SDA/SCL são do I2C, não do potenciômetro.\nJustificativa pedida na prova: analogRead() lê a tensão analógica (0–4095); map() converte proporcionalmente para 0–255; analogWrite() usa esse valor no PWM do LED.",
+ why:"O ADC do ESP32 é de 12 bits (leitura de 0 a 4095); o potenciômetro é exemplo de sinal analógico. O pino 34 é \"somente de entrada\", correto para o potenciômetro. O pino 25 pode gerar saída; o ESP32 tem saídas PWM (\"controle de dispositivos variando a intensidade\"). SDA/SCL são do I2C, não do potenciômetro.",
  where:"Guia de Revisão, seções 3 e 4; Apostila Guia ESP32, cap. 1 (ADC de 12 bits, GPI34 só entrada); E-book IoT, p. 4 e 7.",
  justify:"Justifique tecnicamente a alternativa escolhida, explicando a função de analogRead(), map() e analogWrite() no funcionamento do programa."},
 {set:"a2v1",n:"03",type:"mc",gab:"prof",
@@ -137,7 +136,7 @@ const QUESTOES = [
 {set:"a2v1",n:"05",type:"mc",gab:"prof",
  stem:"Uma residência automatizada utiliza ESP32, um display LCD, um sensor de temperatura e um módulo de relógio em tempo real. Todos os periféricos são compatíveis com I²C.\nO projetista deseja reduzir a quantidade de conexões entre o microcontrolador e os dispositivos.\nSobre o protocolo I²C, assinale a alternativa correta.",
  opts:["O protocolo utiliza obrigatoriamente os sinais TX e RX e não possui sinal de clock.","O protocolo utiliza quatro linhas principais: MOSI, MISO, SCLK e CS, sendo cada dispositivo selecionado por um endereço.","O protocolo utiliza duas linhas principais, SDA e SCL, permitindo que vários dispositivos compartilhem o barramento, desde que sejam adequadamente endereçados.","O protocolo I²C é uma tecnologia sem fio que dispensa conexões físicas entre os componentes.","O protocolo permite conectar apenas um dispositivo ao microcontrolador, independentemente de sua configuração."],ans:"C",
- why:"I2C: SDA (dados) e SCL (clock); vários dispositivos no mesmo barramento por endereços; economiza pinos. TX/RX são da UART; MOSI/MISO/SCK/CS são do SPI (que seleciona por CS, não por endereço).\nJustificativa pedida: a linha SDA envia e recebe dados; a SCL sincroniza o envio e recebimento; cada dispositivo possui endereço único no barramento.",
+ why:"I2C: SDA (dados) e SCL (clock); vários dispositivos no mesmo barramento por endereços; economiza pinos. TX/RX são da UART; MOSI/MISO/SCK/CS são do SPI (que seleciona por CS, não por endereço).",
  where:"Guia de Revisão, seção 9; Guia de Programação ESP32, seção I²C (p. 21); E-book IoT, cap. 12 (LCD com módulo I2C usa apenas SDA e SCL).",
  justify:"Justifique tecnicamente a alternativa escolhida, explicando o papel das linhas SDA e SCL e como o endereçamento permite identificar os periféricos conectados."},
 {set:"a2v1",n:"06",type:"mc",gab:"prof",
@@ -233,9 +232,6 @@ const QUESTOES = [
 {set:"banco",n:"D2",type:"disc",pri:"alta",stem:"Descreva como os modos de economia de energia do ESP32 (Light Sleep e Deep Sleep) podem ser utilizados em aplicações embarcadas e explique os impactos desses modos na coleta de dados e na conectividade.",
  model:"Light Sleep: CPU e rádio pausados; RAM preservada. Consumo ~0,8 mA. Retorno rápido; desperta por GPIO, timer ou UART. Uso: economia com retorno rápido.\nDeep Sleep: CPU e RAM principal desligadas; RTC/ULP disponíveis. Consumo 10 a 150 µA. Retorno semelhante a uma reinicialização. Uso: sensores a bateria que medem de tempos em tempos.\nImpacto: nos modos de repouso, comunicação (Wi-Fi/Bluetooth) e coleta normal ficam temporariamente indisponíveis. O sistema acorda, mede, envia e volta a dormir. Quanto mais profundo o sono, menor o consumo e maior o custo para retomar.\nOrdem de consumo: Active (80–260 mA) > Modem Sleep (3–20 mA) > Light > Deep > Hibernation (~2,5 µA).",
  where:"Banco de perguntas, resposta 2."},
-{set:"banco",n:"D3",type:"disc",pri:"alta",stem:"Liste e explique três interfaces de comunicação comuns em sistemas embarcados (como I2C, SPI e UART) e descreva brevemente quando utilizar cada uma delas.",
- model:"UART — Serial assíncrono; TX, RX, GND; sem clock; mesmo baud rate nos dois lados. Quando usar: GPS, Bluetooth, monitor serial.\nI2C — Serial síncrono; SDA (dados) e SCL (clock); vários dispositivos no barramento, por endereço; economiza pinos; velocidade moderada. Quando usar: sensores, RTC, displays, EEPROM.\nSPI — Serial síncrono; MOSI, MISO, SCK, CS; alta velocidade; comunicação nos dois sentidos; mais fios, um CS por periférico. Quando usar: RFID, memória Flash, cartões.",
- where:"Banco de perguntas, resposta 3."},
 {set:"banco",n:"D4",type:"disc",pri:"alta",stem:"Cite e explique três recursos de software que contribuem para a estabilidade de um firmware embarcado.",
  model:"O que os resumos permitem responder:\n• Interrupções com ISR curta: respondem a eventos sem travar o programa principal.\n• Timers de hardware: geram eventos periódicos precisos sem bloquear o fluxo, ao contrário do uso excessivo de delay().\n• Divisão de tarefas entre os dois núcleos: evita gargalos (comunicação em um núcleo, sensores no outro).\n• Modos de economia de energia: reduzem consumo em dispositivos a bateria.",
  comp:"Informação complementar (fora dos resumos): recursos clássicos de estabilidade que os resumos não desenvolvem: watchdog (reinicia o sistema se o programa travar), RTOS/tasks com prioridades e tratamento de erros (validar leituras e falhas de comunicação). Se sua aula ensinou o watchdog, priorize-o.",
@@ -253,8 +249,6 @@ const QUESTOES = [
 {set:"banco",n:"D8",type:"disc",pri:"alta",stem:"Explique o conceito de trade-off no desenvolvimento de sistemas embarcados. Imagine escolher entre um microcontrolador com maior processamento e recursos, porém maior custo e consumo, e outro com menor capacidade, mais barato e econômico. Explique como decidiria sem considerar que o de maior desempenho é automaticamente o melhor.",
  model:"Trade-off: melhorar uma característica prejudica outra; projetar é achar o equilíbrio. Ex.: mais processamento dá mais desempenho, mas também mais consumo, custo e complexidade.\nDecisão: parto dos requisitos da aplicação, não do chip.\n• Tarefa simples (poucos sensores, baixa velocidade): o MCU mais fraco atende, custa menos e gasta menos bateria.\n• Processamento pesado, tempo real ou muita conectividade: o mais potente se justifica.\n• Comparo custo (BOM e custo unitário em escala), consumo (autonomia), desempenho, complexidade e time to market.\n• Funcionalidade que ninguém precisa só aumenta custo e complexidade.",
  where:"Banco de perguntas, resposta 8."},
-{set:"banco",n:"D11",type:"disc",pri:"media",stem:"Explique o ciclo Perceber → Pensar → Agir com um exemplo.",
- model:"O sensor percebe o ambiente e converte a grandeza em sinal elétrico. O microcontrolador processa os dados e o firmware aplica a regra. O atuador executa a resposta física.\nExemplo: LDR mede a luz (perceber); se luz < 300 lux (pensar), liga a iluminação (agir).",where:"Banco de perguntas, resposta 11."},
 {set:"banco",n:"D12",type:"disc",pri:"media",stem:"Diferencie requisito funcional de requisito não funcional e dê um exemplo de cada.",
  model:"Funcional: o que o sistema faz (\"detectar presença\"). Não funcional: como se comporta, com restrições de consumo, custo, velocidade, segurança, confiabilidade e tamanho (\"detectar em até 100 ms\"). Um bom requisito une os dois.",where:"Banco de perguntas, resposta 12."},
 {set:"banco",n:"D13",type:"disc",pri:"media",stem:"Explique a diferença entre uma interrupção e uma espera com delay(). Para que servem os timers de hardware? Calcule a frequência e o tick para relógio de 80 MHz e prescaler 80.",
@@ -273,12 +267,8 @@ const QUESTOES = [
  model:"Firmware: software gravado de forma permanente ou semipermanente na memória do dispositivo, que controla o hardware. Sem ele o circuito não interpreta sensores nem comanda atuadores. Ex.: BIOS, firmware de roteador e de impressora.\nComputador convencional: executa muitos tipos de programas; alta flexibilidade; sistema operacional completo; ex.: notebook.\nSistema embarcado: executa função específica; otimizado para custo, consumo e desempenho; firmware dedicado (pode usar sistema de tempo real); ex.: micro-ondas, drone, central automotiva.",where:"Banco de perguntas, resposta 19."},
 {set:"banco",n:"D20",type:"disc",pri:"media",stem:"Descreva as etapas do fluxo de projeto de um sistema embarcado. O que acontece se os testes falharem?",
  model:"Problema → Requisitos → Arquitetura → Hardware + Firmware → Protótipo → Testes → Produto. O projeto começa pelo problema e pelos requisitos, não pela escolha do MCU.\nSe os testes falharem (ex.: consumo de corrente, comunicação), o projeto pode voltar a etapas anteriores, como arquitetura ou hardware/firmware. O fluxo não é linear.",where:"Banco de perguntas, resposta 20."},
-{set:"banco",n:"D21",type:"disc",pri:"media",stem:"O custo de um sistema embarcado se resume ao microcontrolador? Explique.",
- model:"Não. O custo se divide em três frentes:\nHardware: MCU, sensores, atuadores, PCB, fonte, conectores, memória.\nSoftware: desenvolvimento, testes, manutenção, atualizações, documentação.\nOutros: certificação, produção, logística, suporte.",where:"Banco de perguntas, resposta 21."},
 {set:"banco",n:"D22",type:"disc",pri:"media",stem:"Adicionar funcionalidades sempre melhora o produto? Explique com o conceito de complexidade.",
  model:"Não necessariamente. Mais funcionalidades trazem mais hardware, firmware, testes, integrações, chances de falha e tempo de desenvolvimento. Funcionalidade que ninguém precisa só aumenta custo e complexidade.\nSimples: Sensor → MCU → LED. IoT completo: Sensores → MCU → Wi-Fi → Servidor → Banco → Dashboard → App. Em sistemas críticos, mais componentes = mais pontos para testar, monitorar, proteger, atualizar e manter.",where:"Banco de perguntas, resposta 22."},
-{set:"banco",n:"D23",type:"disc",pri:"media",stem:"Explique a execução em dois núcleos (dual core) do ESP32, seus benefícios e a limitação.",
- model:"Permite distribuir tarefas entre dois núcleos, por exemplo um cuidando do Wi-Fi e outro lendo sensores.\nBenefícios: multitarefa, resposta rápida e melhor distribuição do processamento.\nLimitação: ter dois núcleos não torna automaticamente qualquer programa mais rápido; a divisão precisa ser planejada.",where:"Banco de perguntas, resposta 23."},
 {set:"banco",n:"D24",type:"disc",pri:"media",stem:"Diferencie sinal digital de analógico e explique o papel do ADC. Cite as relações entre tensão, corrente, resistência e potência.",
  model:"Digital: estados discretos (0 e 1), usado em botões, LEDs e liga/desliga. Analógico: varia continuamente (temperatura, pressão, umidade). O ADC converte a tensão analógica em valor digital (no ESP32, 12 bits).\nU = R × I, I = U / R, R = U / I, P = U × I.",where:"Banco de perguntas, resposta 24."},
 {set:"banco",n:"D25",type:"disc",pri:"media",stem:"Explique BOM, DFM e economia de escala e mostre por que reduzir R$ 5 por unidade importa.",
@@ -289,19 +279,9 @@ const QUESTOES = [
  model:"A biblioteca WebServer cria o servidor; as rotas comandam LEDs e relés; handleClient() processa as solicitações recebidas.",where:"Banco de perguntas, resposta 27."},
 {set:"banco",n:"D28",type:"disc",pri:"baixa",stem:"Mesmo escolhendo o ESP32 para uma fechadura inteligente, que decisões de projeto ainda faltam?",
  model:"• Hardware: qual sensor, motor, bateria e regulador.\n• Firmware: como controlar a fechadura, detectar falhas e economizar energia.\n• Comunicação: Bluetooth, Wi-Fi ou ambos.\n• Produto: tamanho, custo, autonomia e nível de segurança.\nEscolher o MCU é só o primeiro passo; tudo se liga a trade-off, custo e complexidade.",where:"Banco de perguntas, resposta 28."},
-{set:"banco",n:"D29",type:"disc",pri:"baixa",stem:"Por que o consumo de energia é um requisito crítico e em quais dispositivos?",
- model:"Em dispositivo a bateria, consumo alto reduz a autonomia (Projeto A, 1 W, contra Projeto B, 0,1 W). É crítico em sensores IoT, wearables, rastreadores, dispositivos médicos, drones e sistemas remotos.",where:"Banco de perguntas, resposta 29."},
-
 /* ===================== GUIA DE REVISÃO — PARTE A ===================== */
 {set:"guia",n:"6",type:"mc",stem:"A finalidade principal de uma interrupção é:",opts:["Parar permanentemente o programa.","Executar uma rotina quando ocorre um evento.","Aumentar a tensão de alimentação.","Substituir a memória Flash."],ans:"B",gab:"doc",why:"A interrupção chama uma rotina específica quando o evento configurado acontece.",where:"Guia de Revisão, seção 5 (p. 4)."},
 /* GUIA — PARTE B */
 /* GUIA — PARTE C */
 /* ===================== RESUMO — 12 PERGUNTAS-RELÂMPAGO ===================== */
-{set:"rel",n:"4",type:"disc",stem:"Quando Arduino é suficiente?",model:"Em controles simples, baixo custo, poucos recursos e sem necessidade de conectividade nativa.",where:"Resumo para a prova, p. 10."},
-{set:"rel",n:"6",type:"disc",stem:"Quando Raspberry Pi faz sentido?",model:"Quando a aplicação exige Linux, multitarefa, interface rica, processamento de imagem, servidor ou bibliotecas complexas.",where:"Resumo para a prova, p. 10."},
-{set:"rel",n:"7",type:"disc",stem:"Leituras repetidas muito próximas, mas longe do real, são o quê?",model:"Precisas, porém pouco acuradas.",where:"Resumo para a prova, p. 10."},
-{set:"rel",n:"8",type:"disc",stem:"20 falhas em 5.000 operações representam qual taxa?",model:"20/5.000 × 100 = 0,4%.",where:"Resumo para a prova, p. 10."},
-{set:"rel",n:"9",type:"disc",stem:"Sistema previsto para 200 h, parado por 4 h: disponibilidade?",model:"(200 - 4)/200 × 100 = 98%.",where:"Resumo para a prova, p. 10."},
-{set:"rel",n:"10",type:"disc",stem:"Investimento de R$ 6.000 e benefício líquido de R$ 1.000/mês: Payback?",model:"6 meses.",where:"Resumo para a prova, p. 10."},
-{set:"rel",n:"12",type:"disc",stem:"Por que KPIs técnicos devem acompanhar ROI?",model:"Um retorno financeiro isolado pode esconder baixa segurança, indisponibilidade, falhas, latência ruim ou consumo inadequado.",where:"Resumo para a prova, p. 10."}
 ];

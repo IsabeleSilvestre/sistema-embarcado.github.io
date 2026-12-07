@@ -22,10 +22,18 @@
 <section id="resumo" class="view">
 <div class="intro">
 <p><b>Resumo de cada assunto</b>, montado só com as sínteses que o próprio material traz: o Mini resumo (Material de Estudo, p. 8), o Mapa de revisão (Guia de Revisão), os quadros "Ideia central" e as pegadinhas (Resumo para a prova). Para o conteúdo inteiro, com imagens e exemplos, use <b>Ver no material completo →</b> em cada assunto.</p>
+<p>Em cada assunto: <b>🔥</b> mostra quantas questões das provas A1/A2 caíram sobre ele, <b>📝 Praticar</b> abre só as questões do tema e <b>Revisei</b> marca o que você já estudou (fica salvo neste aparelho). O cartão 16 reúne o que caiu nas provas e o resumo do material quase não detalhava.</p>
+</div>
+<div class="rbar">
+  <input type="search" id="rBusca" placeholder="🔎 Filtrar assuntos (ex.: relé, ROI, sleep)" aria-label="Filtrar assuntos do resumo">
+  <label class="chk"><input type="checkbox" id="rSoPend"> Só os não revisados</label>
+  <label class="chk"><input type="checkbox" id="rSoProva"> Só os que caíram nas provas</label>
+  <div class="progress"><div class="bar" id="rprog"><i></i></div><small id="rprogTxt"></small></div>
+  <button class="btn" id="rLimpa">Limpar marcações</button>
 </div>
 <div class="sumgrid">
 
-<div class="sumcard"><h3>1. Fundamentos</h3>
+<div class="sumcard" data-tema="firmware|microcontrolador|microprocessador|perceber|atuador|funcao especifica|computador convencional|exemplo tipico"><h3>1. Fundamentos</h3>
 <p class="one">Computação dedicada a uma função específica.</p>
 <ul>
 <li>Sistema embarcado: hardware + software dedicado a função específica dentro de outro equipamento.</li>
@@ -37,31 +45,29 @@
 <p class="warnline">⚠ MCU (chip completo) ≠ microprocessador (só CPU). Sensor percebe, atuador age. O firmware não é hardware.</p>
 <a class="goto" data-goto="s1">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>2. Do problema ao produto: requisitos</h3>
+<div class="sumcard" data-tema="requisito|fluxo de projeto|testes falharem|100 ms"><h3>2. Do problema ao produto: requisitos</h3>
 <p class="one">Um sistema embarcado nasce de um problema. Primeiro definem-se os requisitos; depois, a arquitetura.</p>
 <ul>
 <li>Fluxo: problema → requisitos → arquitetura → HW+FW → protótipo → testes → produto (testes falham = volta).</li>
 <li>Funcional = o que faz. Não funcional = como (consumo, custo, tempo, segurança).</li>
 <li>Projetar um SE não começa escolhendo o microcontrolador.</li>
-<li>O ESP32 não é sempre a melhor escolha: a melhor tecnologia é a que melhor atende aos requisitos.</li>
 </ul>
 <p class="warnline">⚠ "Consumir pouca energia" e "custar pouco" são não funcionais. "Ligar a bomba" é funcional.</p>
 <a class="goto" data-goto="s2">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>3. Custos, protótipo × produto e trade-offs</h3>
-<p class="one">Ganhar em uma característica pode custar em outra.</p>
+<div class="sumcard" data-tema="custo|trade-?off|prototipo|pcb|capex|opex|time to market|escala| bom[ ,]|dfm|funcionalidades|unidades"><h3>3. Custos, protótipo × produto e trade-offs</h3>
+<p class="one">Custo, escala e equilíbrio entre características decidem se um protótipo vira produto.</p>
 <ul>
 <li>Trade-off: melhorar uma coisa piora outra. Mais funções = mais custo e complexidade.</li>
 <li>Protótipo valida a ideia. Produto exige PCB, certificação, DFM e BOM otimizada.</li>
 <li>O custo não é só o microcontrolador: Hardware / Software / Outros. Em escala, R$ 5 × 100.000 = R$ 500.000.</li>
-<li>CAPEX = único, inicial. OPEX = contínuo.</li>
-<li>ROI = (Retorno − Invest.) / Invest. × 100. Payback = tempo. Custo unitário = total / quantidade.</li>
+<li>CAPEX = único, inicial. OPEX = contínuo. Custo unitário = total / quantidade (ROI e Payback no cartão 5).</li>
 <li>Time to market: ideia → mercado (quem chega antes leva vantagem).</li>
 </ul>
 <p class="warnline">⚠ Protótipo funcionando ≠ produto pronto. Mais desempenho ≠ melhor escolha.</p>
 <a class="goto" data-goto="s3">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>4. Plataformas: Arduino × ESP32 × Raspberry Pi</h3>
+<div class="sumcard" data-tema="arduino|raspberry|placa de desenvolvimento"><h3>4. Plataformas: Arduino × ESP32 × Raspberry Pi</h3>
 <p class="one">A plataforma deve ser escolhida de acordo com os requisitos da aplicação, e não pela popularidade da placa.</p>
 <ul>
 <li>Arduino Uno: 8 bits, 16 MHz, sem Wi-Fi/BLE nativos — controle simples e ensino.</li>
@@ -70,10 +76,10 @@
 <li>Arduino × ESP32: o ESP32 já traz Wi-Fi e Bluetooth. O Arduino básico precisa de módulos extras.</li>
 <li>Lâmpada por luminosidade → Arduino; temperatura para dashboard → ESP32; imagens → Raspberry Pi.</li>
 </ul>
-<p class="warnline">⚠ Mais desempenho não significa automaticamente melhor projeto.</p>
+<p class="warnline">⚠ Arduino Uno não tem Wi-Fi nativo. Raspberry Pi não é microcontrolador: roda Linux e não tem ADC nativo.</p>
 <a class="goto" data-goto="s4">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>5. KPIs, confiabilidade, ROI e Payback</h3>
+<div class="sumcard" data-tema="kpi|indicador| roi[ ,:?]|payback|disponibilidade|taxa de falhas|falhas em|acurad|precisas"><h3>5. KPIs, confiabilidade, ROI e Payback</h3>
 <p class="one">KPI: indicador ligado ao objetivo do projeto, mensurável e que apoia uma decisão.</p>
 <ul>
 <li>Latência: soma dos tempos das etapas. Acurácia = perto do valor real; precisão = medições consistentes.</li>
@@ -85,7 +91,7 @@
 <p class="warnline">⚠ Precisão ≠ acurácia. Falhar pouco ≠ alta disponibilidade. ROI positivo ≠ análise completa. Payback curto ≠ bom sistema.</p>
 <a class="goto" data-goto="s5">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>6. Grandezas elétricas e componentes</h3>
+<div class="sumcard" data-tema="resistencia|potencia|analogic| adc[ .,]|potenciometro|sinal digital"><h3>6. Grandezas elétricas e componentes</h3>
 <p class="one">U = R·I; P = U·I. Digital = 0/1. Analógico = contínuo (ADC converte).</p>
 <ul>
 <li>Tensão (V), corrente (A), resistência (Ω), potência (W).</li>
@@ -96,7 +102,7 @@
 </ul>
 <a class="goto" data-goto="s6">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>7. ESP32: pinos</h3>
+<div class="sumcard" data-tema="gpio|adc ?2|adc ?1|strapping|3[,.]3 ?v|5 ?v"><h3>7. ESP32: pinos</h3>
 <p class="one">A escolha incorreta de um pino pode impedir o boot ou causar falhas.</p>
 <ul>
 <li>ADC2 ✗ com Wi-Fi (use ADC1). ADC de 12 bits; DAC de 8 bits nos GPIO 25 e 26.</li>
@@ -104,20 +110,21 @@
 <li>GPIO 6–11 = Flash (evitar).</li>
 <li>Strapping: 0, 2, 5, 12, 15 — o nível no boot interfere na inicialização.</li>
 <li>Touch: entradas capacitivas, lidas com touchRead(número do GPIO).</li>
+<li>O ESP32 trabalha com <b>3,3 V</b>: sinal de 5 V direto no GPIO pode danificar o pino (use divisor resistivo ou conversor de nível).</li>
 </ul>
 <a class="goto" data-goto="s7">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>8. Interrupções</h3>
+<div class="sumcard" data-tema="interrup|delay"><h3>8. Interrupções</h3>
 <p class="one">Resposta rápida a um evento.</p>
 <ul>
-<li>Interrupção: reage a evento, ISR curta, modos RISING/FALLING/CHANGE/LOW/HIGH. delay() bloqueia.</li>
+<li>ISR curta; modos RISING/FALLING/CHANGE/LOW/HIGH. delay() bloqueia o programa.</li>
 <li>attachInterrupt(PINO, FUNÇÃO, MODO); no ESP32 a ISR leva IRAM_ATTR.</li>
 <li>Fontes: interrupções externas (pinos) e timers.</li>
 </ul>
 <p class="warnline">⚠ Interrupção não significa executar tudo dentro da ISR: ela serve para reagir rapidamente ao evento e deixar o processamento principal organizado.</p>
 <a class="goto" data-goto="s8">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>9. Timers</h3>
+<div class="sumcard" data-tema="timer|prescaler|temporiza|periodic"><h3>9. Timers</h3>
 <p class="one">Tempo preciso sem bloquear o programa.</p>
 <ul>
 <li>Timer: 80 MHz / 80 = 1 MHz → 1 tick = 1 µs.</li>
@@ -126,17 +133,16 @@
 </ul>
 <a class="goto" data-goto="s9">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>10. Dual core</h3>
+<div class="sumcard" data-tema="nucleo|dual core|freertos| tasks?[ ,.]"><h3>10. Dual core</h3>
 <p class="one">Distribuição de tarefas entre dois núcleos.</p>
 <ul>
-<li>Dual core: divide tarefas, mas exige planejamento.</li>
 <li>Ex.: um núcleo gerencia o Wi-Fi enquanto o outro lê sensores.</li>
 </ul>
-<p class="warnline">⚠ Dois núcleos não deixam tudo mais rápido automaticamente.</p>
+<p class="warnline">⚠ Dois núcleos não deixam tudo mais rápido automaticamente: a divisão precisa ser planejada.</p>
 <a class="goto" data-goto="s10">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>11. Sleep modes</h3>
-<p class="one">Light Sleep: RAM preservada e retorno rápido. Deep Sleep: consumo mínimo e despertar semelhante a reinício.</p>
+<div class="sumcard" data-tema="sleep|hibernation|economia de energia|consumo"><h3>11. Sleep modes</h3>
+<p class="one">Quanto mais profundo o sono, menor o consumo e mais demorado o retorno.</p>
 <ul>
 <li>Sleep: Active &gt; Modem &gt; Light (~0,8 mA, RAM ativa, retorno rápido) &gt; Deep (µA, parece reboot) &gt; Hibernation (~2,5 µA).</li>
 <li>Active 80–260 mA; Modem Sleep 3–20 mA; Deep Sleep 10–150 µA.</li>
@@ -145,7 +151,7 @@
 <p class="warnline">⚠ Cuidado com mA × µA.</p>
 <a class="goto" data-goto="s11">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>12. Função touch</h3>
+<div class="sumcard" data-tema="touch"><h3>12. Função touch</h3>
 <p class="one">Botões de toque capacitivos nativos do ESP32.</p>
 <ul>
 <li>10 pinos touch (T0 = GPIO 4 … T9 = GPIO 32).</li>
@@ -153,17 +159,19 @@
 </ul>
 <a class="goto" data-goto="s12">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>13. Protocolos: UART, I2C, SPI</h3>
-<p class="one">UART: TX/RX, assíncrona e mesmo baud rate. I2C: SDA/SCL e vários endereços. SPI: alta velocidade, quatro sinais e seleção CS.</p>
+<div class="sumcard" data-tema="uart|i2c|i²c| spi[ ,.]|sda|scl|mosi|serial|wire"><h3>13. Protocolos: UART, I2C, SPI</h3>
+<p class="one">Três formas de ligar periféricos por fio, cada uma com seu custo em fios, velocidade e nº de dispositivos.</p>
 <ul>
 <li>UART: TX/RX, assíncrona, mesmo baud rate.</li>
 <li>I2C: SDA/SCL, endereços (100 kbps standard, 400 kbps fast).</li>
 <li>SPI: MOSI/MISO/SCK/CS, rápido; não suporta endereçamento.</li>
+<li>No código, I2C = biblioteca <b>Wire.h</b>: <code>Wire.begin()</code> → <code>Wire.beginTransmission(0x27)</code> (endereço do dispositivo) → <code>Wire.write(dado)</code> → <code>Wire.endTransmission()</code>.</li>
+<li>Escolha da interface = decisão de projeto: nº de fios, velocidade, distância, nº de dispositivos e complexidade.</li>
 </ul>
 <p class="warnline">⚠ UART não tem clock. I2C identifica por endereço; SPI seleciona por CS.</p>
 <a class="goto" data-goto="s13">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>14. IoT e arquitetura</h3>
+<div class="sumcard" data-tema=" iot[ ,.]|internet das coisas|wi-?fi|mysql|grafana|dashboard| php|pagina web|bluetooth"><h3>14. IoT e arquitetura</h3>
 <p class="one">Objetos conectados coletando e trocando dados.</p>
 <ul>
 <li>IoT: Sensor → ESP32 → HTTP → PHP → MySQL (guarda) → Grafana (mostra).</li>
@@ -171,19 +179,34 @@
 <li>WebServer: o ESP32 hospeda a página; rotas comandam LEDs/relés; handleClient() processa.</li>
 <li>Blynk: app com pinos virtuais (V0, V1…), widgets e notificações.</li>
 </ul>
+<p class="warnline">⚠ O dashboard não cria qualidade por si só: ele torna os indicadores observáveis.</p>
 <a class="goto" data-goto="s14">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>15. Sensores, módulos e relé</h3>
+<div class="sumcard" data-tema="rele|dht|bmp|rfid|chuva|umidade do solo|motor|carga"><h3>15. Sensores, módulos e relé</h3>
 <p class="one">Relé: sinal pequeno comandando carga maior.</p>
 <ul>
 <li>DHT11: temperatura e umidade. BMP180: temperatura e pressão (I2C). RFID MFRC522: SPI.</li>
 <li>Chuva e umidade do solo: saída analógica (A0) e digital (D0, limite no potenciômetro).</li>
-<li>Relé: sinal pequeno (IN) comanda carga maior (NO/NC). Rede elétrica nunca no GPIO.</li>
+<li>Relé: o GPIO vai no IN do módulo; a carga vai nos contatos NO/NC. Rede elétrica nunca no GPIO.</li>
 <li>Verifique tensão e corrente nominais do módulo; rede elétrica exige profissional capacitado.</li>
+<li>Motor DC/esteira: corrente maior que a do GPIO → circuito de acionamento (driver/transistor) com fonte própria; o GPIO só envia o comando.</li>
 </ul>
 <a class="goto" data-goto="s15">Ver no material completo →</a></div>
 
-<div class="sumcard"><h3>16. Como responder na prova</h3>
+<div class="sumcard new" data-tema="pwm|map[(]|analogwrite|analogread|3[,.]3|circuito de acionamento|ciclo de trabalho"><h3>16. Caiu nas provas: PWM, ADC no código e níveis de tensão</h3>
+<p class="one">Assuntos cobrados nas provas A1/A2 que o resumo do material quase não detalha. Montado a partir dos gabaritos.</p>
+<ul>
+<li><b>ADC</b> transforma tensão em número: <code>analogRead()</code> devolve 0 a 4095 (12 bits).</li>
+<li><b>PWM</b> varia o <b>ciclo de trabalho</b> (tempo ligado × desligado) de um sinal digital e controla a <b>potência média</b>: brilho de LED, velocidade de ventilador, servo motor. Não é protocolo nem comunicação.</li>
+<li><code>map(v, 0, 4095, 0, 255)</code> converte proporcionalmente (regra de três) a leitura do ADC para a faixa do PWM; <code>analogWrite(pino, 0–255)</code> aplica o PWM.</li>
+<li>Potenciômetro (pino 34, só entrada) → <code>analogRead</code> → <code>map</code> → <code>analogWrite</code> → LED (pino 25).</li>
+<li>Monitor serial (<code>Serial.print</code>) = acompanhar variáveis e depurar o firmware.</li>
+<li>Flash = memória não volátil onde fica o firmware; RAM perde os dados ao desligar.</li>
+</ul>
+<p class="warnline">⚠ ADC lê (entrada). PWM/DAC geram saída. analogWrite não mede nada.</p>
+</div>
+
+<div class="sumcard"><h3>17. Como responder na prova</h3>
 <p class="one">Modelo de resposta discursiva.</p>
 <ol>
 <li>Declare os requisitos e KPIs.</li>
@@ -192,7 +215,9 @@
 <li>Considere custo total, escala, energia, confiabilidade e prazo.</li>
 <li>Explique como validar técnica e financeiramente.</li>
 </ol>
-<a class="goto" data-goto="s16">Ver fórmulas e pegadinhas no material completo →</a></div>
+<p><b>"Assinale e justifique tecnicamente":</b> (1) diga qual alternativa é a certa; (2) explique cada termo que o enunciado pede (ex.: a função de analogRead, map e analogWrite); (3) diga em uma linha por que as outras estão erradas.</p>
+<p><b>Discursiva:</b> responda exatamente os itens do enunciado, um por parágrafo, e sempre dê um exemplo com sensor → ESP32 → atuador.</p>
+<a class="goto" data-goto="s16">Ver a folha de fórmulas no material completo →</a></div>
 
 </div>
 </section>
@@ -381,10 +406,6 @@
 
 <h3>Trade-off</h3>
 <p><b>Trade-off</b> é quando melhorar uma característica pode prejudicar outra. <b>Não existe solução perfeita.</b> Projetar é encontrar o equilíbrio adequado.</p>
-<ul>
-<li><b>Mais processamento</b> → maior desempenho, mas pode significar ↑ consumo, ↑ custo, ↑ complexidade.</li>
-<li><b>Menor custo</b> → pode significar ↓ memória, ↓ processamento, ↓ recursos.</li>
-</ul>
 <div class="tbl"><table>
 <tr><th>Decisão</th><th>Possível ganho</th><th>Possível custo</th></tr>
 <tr><td>Mais processamento</td><td>Desempenho e recursos</td><td>Consumo, preço e complexidade</td></tr>
@@ -424,17 +445,14 @@
 <figure><img loading="lazy" src="img/aula3_17.jpg" alt="Complexidade x Confiabilidade"><figcaption>Aula 3 — Complexidade × Confiabilidade</figcaption></figure>
 </div>
 
-<h3>ROI e viabilidade: CAPEX × OPEX</h3>
+<h3>Viabilidade: CAPEX × OPEX</h3>
 <p>Uma empresa não desenvolve um produto apenas porque consegue: precisa perguntar se o projeto <b>vale a pena financeiramente</b>.</p>
 <div class="tbl"><table>
 <tr><th>CAPEX — investimento inicial (gasto único para criar o produto)</th><th>OPEX — custos operacionais (gasto contínuo para operar e manter)</th></tr>
 <tr><td>Projeto de hardware e PCB · Desenvolvimento de firmware e de software · Prototipagem · Equipamentos e ferramentas · Testes e certificações</td><td>Componentes e fabricação · Energia · Conectividade · Servidores/cloud · Manutenção e suporte · Atualizações de firmware</td></tr>
 </table></div>
-<p class="formula">ROI = (Retorno − Investimento) / Investimento × 100</p>
-<p>Exemplos: investimento R$ 100.000 e retorno R$ 150.000 → ROI 50% (Aula 2). R$ 200.000 → R$ 300.000: (300.000 − 200.000) / 200.000 × 100 = 50% (Aula 3). R$ 10.000 → R$ 15.000 = 50% (Guia). Os exemplos diferentes usam a mesma fórmula.</p>
-<p><b>Payback:</b> tempo para recuperar o investimento inicial. <b>Custo unitário</b> = custo total / quantidade produzida.</p>
+<p><b>Custo unitário</b> = custo total / quantidade produzida. ROI e Payback estão explicados, com exemplos, na <a data-goto="s5" href="#s5">seção 5</a>.</p>
 <div class="box key"><b class="t">Pergunta para a turma (Aula 3)</b>Se conseguirmos reduzir o custo de fabricação em R$ 5 por unidade e produzirmos 100.000 unidades, qual será o impacto financeiro? <b>Resposta: R$ 500.000 de redução de custo.</b></div>
-<div class="box trap"><b class="t">Atenção</b>ROI mede retorno. Payback mede tempo. Custo unitário mede custo por peça. Não os confunda.</div>
 <figure><img loading="lazy" src="img/aula3_18.jpg" alt="ROI e viabilidade do projeto"><figcaption>Aula 3 — CAPEX, OPEX e indicadores básicos</figcaption></figure>
 
 <h3>Estudo de caso: fechadura inteligente</h3>
@@ -515,13 +533,7 @@
 </table></div>
 <figure><img loading="lazy" src="img/aula4_05.jpg" alt="Como escolher a plataforma eletrônica ideal"><figcaption>Aula 4 — "A plataforma deve ser escolhida de acordo com os requisitos da aplicação, e não simplesmente pela popularidade da placa."</figcaption></figure>
 <div class="box trap"><b class="t">Pegadinha comum</b>Mais desempenho não significa automaticamente melhor projeto. Se a tarefa é simples e alimentada por bateria, um SBC pode aumentar custo, consumo, tempo de inicialização e manutenção sem trazer benefício real.</div>
-<h3>Interfaces que podem aparecer</h3>
-<ul>
-<li><b>UART:</b> comunicação serial assíncrona, geralmente ponto a ponto.</li>
-<li><b>I²C:</b> barramento de dois fios, com endereçamento de vários dispositivos.</li>
-<li><b>SPI:</b> serial síncrona, rápida, normalmente com linhas dedicadas de seleção.</li>
-<li><b>Wi-Fi/Bluetooth:</b> conectividade sem fio; facilitam IoT, mas elevam consumo e complexidade.</li>
-</ul>
+<p>As interfaces UART, I²C e SPI estão na <a data-goto="s13" href="#s13">seção 13</a>. Wi-Fi e Bluetooth facilitam IoT, mas elevam consumo e complexidade.</p>
 </article>
 
 <!-- 5 -->
@@ -965,7 +977,7 @@ void loop()
 
 <!-- 16 -->
 <article class="sec" id="s16">
-<h2>16. Revisão final: fórmulas, pegadinhas e como responder</h2>
+<h2>16. Revisão final: folha de fórmulas</h2>
 <p class="src">Resumo para a prova p. 9 · Guia de Revisão p. 8 · Material de Estudo p. 1 e 8</p>
 <h3>Folha de fórmulas</h3>
 <div class="tbl"><table>
@@ -983,38 +995,7 @@ void loop()
 <tr><td>Timer</td><td>frequência do relógio / prescaler (80 MHz / 80 = 1 MHz → 1 tick = 1 µs)</td></tr>
 <tr><td>Resistor do LED</td><td>(tensão de alimentação − tensão do LED) / corrente do LED</td></tr>
 </table></div>
-<h3>Pegadinhas que valem ponto</h3>
-<ul>
-<li><b>Precisão ≠ acurácia:</b> consistência não garante proximidade do valor real.</li>
-<li><b>Falhar pouco ≠ alta disponibilidade:</b> a recuperação pode demorar.</li>
-<li><b>ROI positivo ≠ análise completa:</b> período, fluxo de caixa, custos e critérios importam.</li>
-<li><b>Payback curto ≠ bom sistema:</b> segurança, confiabilidade e desempenho também contam.</li>
-<li><b>Protótipo funcionando ≠ produto pronto:</b> faltam fabricação, testes, certificação, logística e suporte.</li>
-<li><b>Mais desempenho ≠ melhor escolha:</b> pode aumentar energia, preço e complexidade.</li>
-<li><b>Dashboard</b> não cria qualidade por si só; ele torna indicadores observáveis.</li>
-<li>A plataforma deve seguir <b>requisitos da aplicação</b>, não preferência pessoal.</li>
-<li>ADC2 ✗ com Wi-Fi (use ADC1); GPIO 34/35/36/39 só entrada; GPIO 6–11 = Flash; strapping 0, 2, 5, 12, 15.</li>
-<li>Dois núcleos não deixam tudo mais rápido automaticamente; adicionar funções não melhora sempre o produto.</li>
-</ul>
-<div class="box ok"><b class="t">Modelo de resposta discursiva</b>1) Declare os requisitos e KPIs. 2) Compare alternativas e trade-offs. 3) Escolha a plataforma e justifique. 4) Considere custo total, escala, energia, confiabilidade e prazo. 5) Explique como validar técnica e financeiramente.</div>
-<h3>Mapa de revisão para a véspera</h3>
-<div class="tbl"><table>
-<tr><th>Tema</th><th>Frase para recordar</th></tr>
-<tr><td>Sistema embarcado</td><td>Computação dedicada a uma função específica</td></tr>
-<tr><td>Firmware</td><td>Software que controla o hardware</td></tr>
-<tr><td>Ciclo</td><td>Sensor percebe, microcontrolador decide, atuador age</td></tr>
-<tr><td>Interrupção</td><td>Resposta rápida a um evento</td></tr>
-<tr><td>Timer</td><td>Tempo preciso sem bloquear o programa</td></tr>
-<tr><td>Dual core</td><td>Distribuição de tarefas entre dois núcleos</td></tr>
-<tr><td>Light Sleep</td><td>RAM preservada e retorno rápido</td></tr>
-<tr><td>Deep Sleep</td><td>Consumo mínimo e despertar semelhante a reinício</td></tr>
-<tr><td>UART</td><td>TX/RX, assíncrona e mesmo baud rate</td></tr>
-<tr><td>I2C</td><td>SDA/SCL e vários endereços no mesmo barramento</td></tr>
-<tr><td>SPI</td><td>Alta velocidade, quatro sinais principais e seleção CS</td></tr>
-<tr><td>IoT</td><td>Objetos conectados coletando e trocando dados</td></tr>
-<tr><td>Relé</td><td>Sinal pequeno comandando carga maior</td></tr>
-<tr><td>Trade-off</td><td>Ganhar em uma característica pode custar em outra</td></tr>
-</table></div>
+<p>As pegadinhas estão no fim de cada cartão da aba <b>Resumo</b> e no baralho "Pegadinhas" dos flashcards; o modelo de resposta está no cartão 17 do Resumo.</p>
 <h3>Limites do material</h3>
 <div class="box warn"><b class="t">O que os materiais não desenvolvem</b>Os documentos não desenvolvem de forma suficiente <b>prioridades do FreeRTOS, watchdog, mutexes, semáforos</b> e o <b>circuito interno de proteção de um relé comum</b>. O Banco de perguntas traz esses pontos como "informação complementar (fora dos resumos)" em três respostas (FreeRTOS, estabilidade do firmware e proteção do relé) — veja na aba Questões.</div>
 </article>
@@ -1025,15 +1006,17 @@ void loop()
 <!-- ===================================================== QUESTÕES ===================================================== -->
 <section id="questoes" class="view">
 <div class="intro">
-<p><b>Todas as perguntas do material</b>, sem alterações: provas A1 e A2 (digitalizadas e fotos), Banco de perguntas, exercícios do Guia de Revisão e perguntas-relâmpago do Resumo. Trechos cortados nas fotos aparecem como […].</p>
-<p>Responda tudo e toque em <b>Corrigir</b>. Você verá as certas e erradas, o motivo e <b>onde está no material</b>. Nas discursivas, compare com a resposta do material e marque se acertou. As respostas ficam salvas neste aparelho.</p>
+<p><b>Perguntas do material</b>, sem alterações no texto: provas A1 e A2 (digitalizadas e fotos), Banco de perguntas e Guia de Revisão. <b>Questões repetidas ou muito parecidas foram retiradas</b>; as perguntas-relâmpago do Resumo para a prova estão no baralho de mesmo nome dos flashcards. Trechos cortados nas fotos aparecem como […].</p>
+<p>Responda tudo e toque em <b>Corrigir</b>. Você verá as certas e erradas, o motivo e <b>onde está no material</b>. Nas questões que pedem <b>justificativa</b> há um campo para escrevê-la. Nas discursivas e justificativas, a correção mostra os <b>pontos essenciais</b> que sua resposta cobriu e uma <b>resposta modelo</b>; depois você marca: acertei, parcial ou errei. As respostas ficam salvas neste aparelho.</p>
 </div>
 <div class="qbar">
   <label for="fSet">Fonte</label><select id="fSet"></select>
+  <input type="search" id="fBusca" placeholder="🔎 Buscar (ex.: I2C, PWM, ROI)" aria-label="Buscar nas questões">
   <label for="fTipo">Tipo</label><select id="fTipo"><option value="all">Todas</option><option value="obj">Objetivas e V/F</option><option value="disc">Discursivas</option></select>
   <span id="showWrap" style="display:none"><label for="fShow">Mostrar</label> <select id="fShow"><option value="all">Todas</option><option value="bad">Só as erradas</option><option value="ok">Só as certas</option></select></span>
   <div class="progress"><div class="bar" id="qprog"><i></i></div><small id="qprogTxt"></small></div>
 </div>
+<div id="temaInfo" class="intro" style="display:none">Praticando o tema <b id="temaNome"></b>. <button class="btn" id="btnLimpaBusca">Ver todas as questões</button></div>
 <div id="onlyInfo" class="intro" style="display:none">Refazendo só as que você errou. <button class="btn" id="btnTodas">Voltar para todas</button></div>
 <div id="score" class="score" style="display:none"></div>
 <div id="qlist"></div>
@@ -1072,6 +1055,7 @@ void loop()
 
 <div id="lightbox"><img alt=""></div>
 <script src="data-questoes.js"></script>
+<script src="data-correcao.js"></script>
 <script src="data-flashcards.js"></script>
 <script src="app.js"></script>
 </body>
